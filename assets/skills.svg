@@ -26,4 +26,118 @@
 
 <text class="accent" x="450.0" y="40" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3" fill="currentColor">LANGUAGES &amp; TECH</text>
 <text class="primary" x="450.0" y="82" text-anchor="middle" font-size="22" font-weight="600" fill="currentColor"><tspan dx="0">HTML</tspan><tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan><tspan dx="16">CSS</tspan><tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan><tspan dx="16">JavaScript</tspan><tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan><tspan dx="16">TypeScript</tspan><tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan><tspan dx="16">React</tspan></text><text class="primary" x="450.0" y="124" text-anchor="middle" font-size="22" font-weight="600" fill="currentColor"><tspan dx="0">Vite</tspan><tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan><tspan dx="16">Node.js</tspan><tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan><tspan dx="16">Electron</tspan><tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan><tspan dx="16">SQLite</tspan><tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan><tspan dx="16">Git</tspan></text>
+<!-- christmas-snow:start -->
+<defs><clipPath id="christmas-snow-clip"><rect x="0" y="0" width="900" height="160"/></clipPath></defs>
+<style>@media (prefers-reduced-motion:reduce){.christmas-snow{display:none}}</style>
+<g class="christmas-snow" clip-path="url(#christmas-snow-clip)" pointer-events="none" aria-hidden="true">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="2.66" fill="#fff" opacity="0.60" style="filter:none">
+<animateMotion path="M 338.38,-6 Q 332.04,80.00 338.38,166.00" dur="13.03s" begin="-0.05s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.72" fill="#fff" opacity="0.74" style="filter:none">
+<animateMotion path="M 114.31,-6 Q 107.80,80.00 114.31,166.00" dur="10.79s" begin="-4.47s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.59" fill="#fff" opacity="0.77" style="filter:none">
+<animateMotion path="M 533.13,-6 Q 517.45,80.00 533.13,166.00" dur="14.25s" begin="-11.35s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.40" fill="#fff" opacity="0.65" style="filter:none">
+<animateMotion path="M 590.71,-6 Q 594.07,80.00 590.71,166.00" dur="8.45s" begin="-0.07s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.70" fill="#fff" opacity="0.63" style="filter:none">
+<animateMotion path="M 393.83,-6 Q 388.78,80.00 393.83,166.00" dur="15.73s" begin="-3.44s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.10" fill="#fff" opacity="0.57" style="filter:none">
+<animateMotion path="M 278.86,-6 Q 293.75,80.00 278.86,166.00" dur="13.17s" begin="-2.45s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.50" fill="#fff" opacity="0.56" style="filter:none">
+<animateMotion path="M 345.23,-6 Q 355.52,80.00 345.23,166.00" dur="13.72s" begin="-12.39s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.29" fill="#fff" opacity="0.57" style="filter:none">
+<animateMotion path="M 314.51,-6 Q 320.80,80.00 314.51,166.00" dur="11.33s" begin="-7.69s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.29" fill="#fff" opacity="0.86" style="filter:none">
+<animateMotion path="M 115.23,-6 Q 129.99,80.00 115.23,166.00" dur="16.90s" begin="-6.55s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.03" fill="#fff" opacity="0.64" style="filter:none">
+<animateMotion path="M 31.55,-6 Q 24.33,80.00 31.55,166.00" dur="13.53s" begin="-6.59s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.89" style="filter:none">
+<animateMotion path="M 688.97,-6 Q 688.85,80.00 688.97,166.00" dur="16.92s" begin="-11.07s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.13" fill="#fff" opacity="0.77" style="filter:none">
+<animateMotion path="M 888.79,-6 Q 883.45,80.00 888.79,166.00" dur="14.29s" begin="-9.72s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.73" fill="#fff" opacity="0.59" style="filter:none">
+<animateMotion path="M 288.72,-6 Q 284.43,80.00 288.72,166.00" dur="12.56s" begin="-4.38s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.15" fill="#fff" opacity="0.65" style="filter:none">
+<animateMotion path="M 302.53,-6 Q 287.09,80.00 302.53,166.00" dur="15.78s" begin="-1.33s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.40" fill="#fff" opacity="0.45" style="filter:none">
+<animateMotion path="M 430.56,-6 Q 436.97,80.00 430.56,166.00" dur="12.25s" begin="-9.16s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.36" fill="#fff" opacity="0.56" style="filter:none">
+<animateMotion path="M 186.74,-6 Q 193.10,80.00 186.74,166.00" dur="15.23s" begin="-10.50s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.47" style="filter:none">
+<animateMotion path="M 750.53,-6 Q 750.69,80.00 750.53,166.00" dur="13.21s" begin="-5.41s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.20" fill="#fff" opacity="0.86" style="filter:none">
+<animateMotion path="M 533.57,-6 Q 524.39,80.00 533.57,166.00" dur="8.35s" begin="-1.74s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.77" fill="#fff" opacity="0.88" style="filter:none">
+<animateMotion path="M 880.38,-6 Q 889.17,80.00 880.38,166.00" dur="9.84s" begin="-3.52s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.07" fill="#fff" opacity="0.45" style="filter:none">
+<animateMotion path="M 96.46,-6 Q 111.22,80.00 96.46,166.00" dur="14.15s" begin="-4.47s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.51" fill="#fff" opacity="0.68" style="filter:none">
+<animateMotion path="M 89.97,-6 Q 74.24,80.00 89.97,166.00" dur="15.90s" begin="-14.12s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.12" fill="#fff" opacity="0.81" style="filter:none">
+<animateMotion path="M 530.59,-6 Q 534.97,80.00 530.59,166.00" dur="10.05s" begin="-4.20s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.55" fill="#fff" opacity="0.89" style="filter:none">
+<animateMotion path="M 149.34,-6 Q 154.47,80.00 149.34,166.00" dur="16.78s" begin="-5.24s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.65" fill="#fff" opacity="0.82" style="filter:none">
+<animateMotion path="M 715.50,-6 Q 699.15,80.00 715.50,166.00" dur="15.60s" begin="-9.44s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.16" fill="#fff" opacity="0.58" style="filter:none">
+<animateMotion path="M 471.29,-6 Q 457.72,80.00 471.29,166.00" dur="13.22s" begin="-1.60s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.29" fill="#fff" opacity="0.52" style="filter:none">
+<animateMotion path="M 243.73,-6 Q 261.00,80.00 243.73,166.00" dur="16.76s" begin="-0.00s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.97" fill="#fff" opacity="0.62" style="filter:none">
+<animateMotion path="M 774.81,-6 Q 759.51,80.00 774.81,166.00" dur="9.31s" begin="-4.18s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.87" style="filter:none">
+<animateMotion path="M 704.46,-6 Q 711.37,80.00 704.46,166.00" dur="9.13s" begin="-0.45s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.03" fill="#fff" opacity="0.83" style="filter:none">
+<animateMotion path="M 669.53,-6 Q 652.80,80.00 669.53,166.00" dur="10.64s" begin="-9.25s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.79" fill="#fff" opacity="0.70" style="filter:none">
+<animateMotion path="M 291.03,-6 Q 300.11,80.00 291.03,166.00" dur="11.63s" begin="-11.21s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.57" fill="#fff" opacity="0.69" style="filter:none">
+<animateMotion path="M 97.68,-6 Q 85.36,80.00 97.68,166.00" dur="14.41s" begin="-6.17s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.53" fill="#fff" opacity="0.84" style="filter:none">
+<animateMotion path="M 771.15,-6 Q 759.67,80.00 771.15,166.00" dur="11.89s" begin="-2.56s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.34" fill="#fff" opacity="0.64" style="filter:none">
+<animateMotion path="M 740.22,-6 Q 732.48,80.00 740.22,166.00" dur="14.06s" begin="-3.56s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.93" fill="#fff" opacity="0.82" style="filter:none">
+<animateMotion path="M 318.44,-6 Q 335.48,80.00 318.44,166.00" dur="9.69s" begin="-0.26s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.15" fill="#fff" opacity="0.46" style="filter:none">
+<animateMotion path="M 363.53,-6 Q 351.11,80.00 363.53,166.00" dur="9.88s" begin="-7.29s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.25" fill="#fff" opacity="0.56" style="filter:none">
+<animateMotion path="M 138.84,-6 Q 148.01,80.00 138.84,166.00" dur="16.35s" begin="-2.64s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.50" fill="#fff" opacity="0.54" style="filter:none">
+<animateMotion path="M 180.49,-6 Q 183.01,80.00 180.49,166.00" dur="12.68s" begin="-10.15s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.67" fill="#fff" opacity="0.64" style="filter:none">
+<animateMotion path="M 688.43,-6 Q 705.11,80.00 688.43,166.00" dur="9.93s" begin="-8.87s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.74" style="filter:none">
+<animateMotion path="M 38.99,-6 Q 29.34,80.00 38.99,166.00" dur="14.13s" begin="-9.74s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.54" fill="#fff" opacity="0.61" style="filter:none">
+<animateMotion path="M 111.18,-6 Q 106.88,80.00 111.18,166.00" dur="10.78s" begin="-2.55s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.84" style="filter:none">
+<animateMotion path="M 404.32,-6 Q 391.39,80.00 404.32,166.00" dur="12.04s" begin="-2.28s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.22" fill="#fff" opacity="0.63" style="filter:none">
+<animateMotion path="M 9.70,-6 Q 13.69,80.00 9.70,166.00" dur="13.20s" begin="-1.42s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.59" fill="#fff" opacity="0.83" style="filter:none">
+<animateMotion path="M 339.96,-6 Q 356.63,80.00 339.96,166.00" dur="15.66s" begin="-2.37s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.06" fill="#fff" opacity="0.47" style="filter:none">
+<animateMotion path="M 397.66,-6 Q 383.43,80.00 397.66,166.00" dur="15.82s" begin="-14.71s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.01" fill="#fff" opacity="0.65" style="filter:none">
+<animateMotion path="M 24.70,-6 Q 38.39,80.00 24.70,166.00" dur="16.82s" begin="-0.77s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.03" fill="#fff" opacity="0.62" style="filter:none">
+<animateMotion path="M 216.98,-6 Q 220.63,80.00 216.98,166.00" dur="13.92s" begin="-5.72s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.60" style="filter:none">
+<animateMotion path="M 752.44,-6 Q 755.59,80.00 752.44,166.00" dur="11.70s" begin="-2.28s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.37" fill="#fff" opacity="0.89" style="filter:none">
+<animateMotion path="M 61.44,-6 Q 59.94,80.00 61.44,166.00" dur="16.72s" begin="-3.67s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.97" fill="#fff" opacity="0.65" style="filter:none">
+<animateMotion path="M 169.56,-6 Q 175.64,80.00 169.56,166.00" dur="11.84s" begin="-8.78s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.77" fill="#fff" opacity="0.58" style="filter:none">
+<animateMotion path="M 149.26,-6 Q 132.01,80.00 149.26,166.00" dur="15.84s" begin="-7.15s" repeatCount="indefinite"/>
+</circle>
+<g transform="translate(0 172)">
+<animateTransform attributeName="transform" type="translate" from="0 172" to="0 -12" dur="1800s" calcMode="linear" fill="freeze"/>
+<path d="M -24,4 Q 108.00,-6 225.00,3 T 450.00,2 T 675.00,4 T 924.00,2 V 192.00 H -24 Z" fill="#f5faff" style="filter:none"/>
+<path d="M -24,4 Q 108.00,-6 225.00,3 T 450.00,2 T 675.00,4 T 924.00,2" fill="none" stroke="#dcebf5" stroke-width="2" style="filter:none"/>
+</g>
+</g>
+</g>
+<!-- christmas-snow:end -->
 </svg>

@@ -7,6 +7,8 @@
 """
 import argparse, os, json, base64, textwrap, urllib.request
 from xml.sax.saxutils import escape
+from pathlib import Path
+from snow_overlay import SNOW_ASSETS, add_snow
 
 USER = os.environ.get("GH_USER", "Prayushstha")
 TOKEN = os.environ.get("GH_TOKEN")
@@ -93,6 +95,15 @@ def card_bg(w, h, r=22):
     return ""
 
 
+def avatar_antlers():
+    """Keep the festive accessory separate so avatar refreshes retain it."""
+    accessory = Path(__file__).resolve().parent.parent / "assets" / "christmas-antlers.png"
+    encoded = base64.b64encode(accessory.read_bytes()).decode()
+    return (f'<image id="christmas-antlers" href="data:image/png;base64,{encoded}" '
+            'x="65" y="-60" width="170" height="124" '
+            'preserveAspectRatio="xMidYMax meet" style="filter:none"/>')
+
+
 def profile_card(u, total):
     W, H = 900, 280
     name = escape(u["name"] or u["login"])
@@ -115,7 +126,7 @@ def profile_card(u, total):
                      f'<rect class="border" x="{x}" y="190" width="170" height="62" rx="14" fill="none" stroke="#B8860B"/>'
                      f'<text class="{tone}" x="{x+85}" y="219" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">{v}</text>'
                      f'<text class="muted" x="{x+85}" y="240" text-anchor="middle" font-size="11" fill="currentColor" letter-spacing="1">{k.upper()}</text></g>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H+70}" viewBox="0 -70 {W} {H+70}">
 <defs>{DEFS}<clipPath id="c"><circle cx="150" cy="140" r="106"/></clipPath>
 <radialGradient id="avatar-haze">
   <stop offset="0" stop-color="#FFD700" stop-opacity=".04"/>
@@ -126,6 +137,7 @@ def profile_card(u, total):
 <image href="{avatar_b64(u['avatarUrl'])}" x="44" y="34" width="212" height="212" clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>
 <circle class="frame" cx="150" cy="140" r="108" fill="none" stroke="#FFD700" stroke-width="1.5"/>
 <circle class="r1" cx="150" cy="140" r="120" fill="none" stroke="#FFF3B0" stroke-width="1.5" stroke-dasharray="40 14 8 14" stroke-linecap="round"/>
+{avatar_antlers()}
 <text class="t primary" x="330" y="95" font-size="44" font-weight="800" fill="currentColor">{name}</text>
 <text class="t accent" style="animation-delay:.2s" x="332" y="125" font-size="17" fill="currentColor">@{escape(u['login'])}</text>
 <text class="t secondary" style="animation-delay:.4s" x="332" y="160" font-size="15" fill="currentColor">{bio}</text>
@@ -279,9 +291,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--currently-building-only", action="store_true",
                         help="Generate only the active projects graphic; no GitHub token required.")
+    parser.add_argument("--snow-only", action="store_true",
+                        help="Apply Christmas snow to existing README SVGs without calling GitHub.")
     args = parser.parse_args()
+    if args.snow_only:
+        for name in sorted(SNOW_ASSETS):
+            path = Path("assets") / name
+            path.write_text(add_snow(path.read_text(encoding="utf-8")), encoding="utf-8")
+        print("Applied 30-minute Christmas snowfall to README SVGs")
+        return
     os.makedirs("assets", exist_ok=True)
-    def w(p, s): open(p, "w", encoding="utf-8").write(s)
+    def w(p, s):
+        if Path(p).name in SNOW_ASSETS:
+            s = add_snow(s)
+        Path(p).write_text(s, encoding="utf-8")
     w("assets/currently-building.svg", currently_building_svg())
     w("assets/currently-building-mobile.svg", currently_building_svg(stacked=True))
     if args.currently_building_only:

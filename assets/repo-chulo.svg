@@ -29,4 +29,58 @@
 <text class="secondary" x="24" y="82" font-size="13" fill="currentColor">A modern, responsive food</text><text class="secondary" x="24" y="102" font-size="13" fill="currentColor">delivery web application that…</text>
 <text class="muted" x="24" y="138" font-size="12" fill="currentColor">CSS</text>
 <text class="muted" x="266" y="138" text-anchor="end" font-size="12" fill="currentColor">★ 0   ⑂ 0</text>
+<!-- christmas-snow:start -->
+<defs><clipPath id="christmas-snow-clip"><rect x="0" y="0" width="290" height="160"/></clipPath></defs>
+<style>@media (prefers-reduced-motion:reduce){.christmas-snow{display:none}}</style>
+<g class="christmas-snow" clip-path="url(#christmas-snow-clip)" pointer-events="none" aria-hidden="true">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="2.66" fill="#fff" opacity="0.60" style="filter:none">
+<animateMotion path="M 109.03,-6 Q 102.69,80.00 109.03,166.00" dur="13.03s" begin="-0.05s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.72" fill="#fff" opacity="0.74" style="filter:none">
+<animateMotion path="M 36.83,-6 Q 30.32,80.00 36.83,166.00" dur="10.79s" begin="-4.47s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.59" fill="#fff" opacity="0.77" style="filter:none">
+<animateMotion path="M 171.79,-6 Q 156.10,80.00 171.79,166.00" dur="14.25s" begin="-11.35s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.40" fill="#fff" opacity="0.65" style="filter:none">
+<animateMotion path="M 190.34,-6 Q 193.70,80.00 190.34,166.00" dur="8.45s" begin="-0.07s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.70" fill="#fff" opacity="0.63" style="filter:none">
+<animateMotion path="M 126.90,-6 Q 121.86,80.00 126.90,166.00" dur="15.73s" begin="-3.44s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.10" fill="#fff" opacity="0.57" style="filter:none">
+<animateMotion path="M 89.85,-6 Q 104.75,80.00 89.85,166.00" dur="13.17s" begin="-2.45s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.50" fill="#fff" opacity="0.56" style="filter:none">
+<animateMotion path="M 111.24,-6 Q 121.53,80.00 111.24,166.00" dur="13.72s" begin="-12.39s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.29" fill="#fff" opacity="0.57" style="filter:none">
+<animateMotion path="M 101.34,-6 Q 107.63,80.00 101.34,166.00" dur="11.33s" begin="-7.69s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.29" fill="#fff" opacity="0.86" style="filter:none">
+<animateMotion path="M 37.13,-6 Q 51.89,80.00 37.13,166.00" dur="16.90s" begin="-6.55s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.03" fill="#fff" opacity="0.64" style="filter:none">
+<animateMotion path="M 10.17,-6 Q 2.94,80.00 10.17,166.00" dur="13.53s" begin="-6.59s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.89" style="filter:none">
+<animateMotion path="M 222.00,-6 Q 221.88,80.00 222.00,166.00" dur="16.92s" begin="-11.07s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.13" fill="#fff" opacity="0.77" style="filter:none">
+<animateMotion path="M 286.39,-6 Q 281.05,80.00 286.39,166.00" dur="14.29s" begin="-9.72s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.73" fill="#fff" opacity="0.59" style="filter:none">
+<animateMotion path="M 93.03,-6 Q 88.74,80.00 93.03,166.00" dur="12.56s" begin="-4.38s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.15" fill="#fff" opacity="0.65" style="filter:none">
+<animateMotion path="M 97.48,-6 Q 82.05,80.00 97.48,166.00" dur="15.78s" begin="-1.33s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.40" fill="#fff" opacity="0.45" style="filter:none">
+<animateMotion path="M 138.74,-6 Q 145.15,80.00 138.74,166.00" dur="12.25s" begin="-9.16s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.36" fill="#fff" opacity="0.56" style="filter:none">
+<animateMotion path="M 60.17,-6 Q 66.53,80.00 60.17,166.00" dur="15.23s" begin="-10.50s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.47" style="filter:none">
+<animateMotion path="M 241.84,-6 Q 242.00,80.00 241.84,166.00" dur="13.21s" begin="-5.41s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.20" fill="#fff" opacity="0.86" style="filter:none">
+<animateMotion path="M 171.93,-6 Q 162.75,80.00 171.93,166.00" dur="8.35s" begin="-1.74s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="2.77" fill="#fff" opacity="0.88" style="filter:none">
+<animateMotion path="M 283.68,-6 Q 292.47,80.00 283.68,166.00" dur="9.84s" begin="-3.52s" repeatCount="indefinite"/>
+</circle><circle cx="0" cy="0" r="1.07" fill="#fff" opacity="0.45" style="filter:none">
+<animateMotion path="M 31.08,-6 Q 45.84,80.00 31.08,166.00" dur="14.15s" begin="-4.47s" repeatCount="indefinite"/>
+</circle>
+<g transform="translate(0 172)">
+<animateTransform attributeName="transform" type="translate" from="0 172" to="0 -12" dur="1800s" calcMode="linear" fill="freeze"/>
+<path d="M -24,4 Q 34.80,-6 72.50,3 T 145.00,2 T 217.50,4 T 314.00,2 V 192.00 H -24 Z" fill="#f5faff" style="filter:none"/>
+<path d="M -24,4 Q 34.80,-6 72.50,3 T 145.00,2 T 217.50,4 T 314.00,2" fill="none" stroke="#dcebf5" stroke-width="2" style="filter:none"/>
+</g>
+</g>
+</g>
+<!-- christmas-snow:end -->
 </svg>
