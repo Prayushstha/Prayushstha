@@ -23,143 +23,360 @@
   </path>
 </g>
 <!-- christmas-snow:start -->
-<defs><clipPath id="christmas-snow-clip"><rect x="0" y="0" width="1200" height="100"/></clipPath></defs>
+<defs><clipPath id="christmas-snow-clip"><rect x="0" y="0" width="1200" height="100"/></clipPath>
+<radialGradient id="christmas-snow-shine"><stop offset="0" stop-color="#fffbed" stop-opacity=".85"/><stop offset=".35" stop-color="#d9f4ff" stop-opacity=".4"/><stop offset="1" stop-color="#d9f4ff" stop-opacity="0"/></radialGradient></defs>
 <style>@media (prefers-reduced-motion:reduce){.christmas-snow{display:none}}</style>
 <g class="christmas-snow" clip-path="url(#christmas-snow-clip)" pointer-events="none" aria-hidden="true">
 <g transform="translate(0 0)">
-<circle cx="0" cy="0" r="2.66" fill="#fff" opacity="0.60" style="filter:none">
+<g>
 <animateMotion path="M 451.17,-6 Q 444.83,50.00 451.17,106.00" dur="13.03s" begin="-0.05s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.72" fill="#fff" opacity="0.74" style="filter:none">
+<circle cx="0" cy="0" r="2.66" fill="#fff" opacity="0.60" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="3.20s" begin="-0.05s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="3.20s" begin="-0.05s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 152.42,-6 Q 145.90,50.00 152.42,106.00" dur="10.79s" begin="-4.47s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.59" fill="#fff" opacity="0.77" style="filter:none">
+<circle cx="0" cy="0" r="1.72" fill="#fff" opacity="0.74" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 710.84,-6 Q 695.16,50.00 710.84,106.00" dur="14.25s" begin="-11.35s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.40" fill="#fff" opacity="0.65" style="filter:none">
+<circle cx="0" cy="0" r="2.59" fill="#fff" opacity="0.77" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 787.61,-6 Q 790.97,50.00 787.61,106.00" dur="8.45s" begin="-0.07s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.70" fill="#fff" opacity="0.63" style="filter:none">
+<circle cx="0" cy="0" r="2.40" fill="#fff" opacity="0.65" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 525.10,-6 Q 520.06,50.00 525.10,106.00" dur="15.73s" begin="-3.44s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.10" fill="#fff" opacity="0.57" style="filter:none">
+<circle cx="0" cy="0" r="2.70" fill="#fff" opacity="0.63" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 371.81,-6 Q 386.71,50.00 371.81,106.00" dur="13.17s" begin="-2.45s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.50" fill="#fff" opacity="0.56" style="filter:none">
+<circle cx="0" cy="0" r="1.10" fill="#fff" opacity="0.57" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="4.95s" begin="-2.45s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="4.95s" begin="-2.45s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 460.31,-6 Q 470.60,50.00 460.31,106.00" dur="13.72s" begin="-12.39s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.29" fill="#fff" opacity="0.57" style="filter:none">
+<circle cx="0" cy="0" r="1.50" fill="#fff" opacity="0.56" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 419.34,-6 Q 425.63,50.00 419.34,106.00" dur="11.33s" begin="-7.69s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.29" fill="#fff" opacity="0.86" style="filter:none">
+<circle cx="0" cy="0" r="1.29" fill="#fff" opacity="0.57" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 153.64,-6 Q 168.40,50.00 153.64,106.00" dur="16.90s" begin="-6.55s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.03" fill="#fff" opacity="0.64" style="filter:none">
+<circle cx="0" cy="0" r="2.29" fill="#fff" opacity="0.86" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 42.07,-6 Q 34.84,50.00 42.07,106.00" dur="13.53s" begin="-6.59s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.89" style="filter:none">
+<circle cx="0" cy="0" r="1.03" fill="#fff" opacity="0.64" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 918.62,-6 Q 918.50,50.00 918.62,106.00" dur="16.92s" begin="-11.07s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.13" fill="#fff" opacity="0.77" style="filter:none">
+<circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.89" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="4.25s" begin="-11.07s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="4.25s" begin="-11.07s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 1185.05,-6 Q 1179.72,50.00 1185.05,106.00" dur="14.29s" begin="-9.72s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.73" fill="#fff" opacity="0.59" style="filter:none">
+<circle cx="0" cy="0" r="1.13" fill="#fff" opacity="0.77" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 384.96,-6 Q 380.67,50.00 384.96,106.00" dur="12.56s" begin="-4.38s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.15" fill="#fff" opacity="0.65" style="filter:none">
+<circle cx="0" cy="0" r="1.73" fill="#fff" opacity="0.59" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 403.37,-6 Q 387.94,50.00 403.37,106.00" dur="15.78s" begin="-1.33s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.40" fill="#fff" opacity="0.45" style="filter:none">
+<circle cx="0" cy="0" r="2.15" fill="#fff" opacity="0.65" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 574.08,-6 Q 580.49,50.00 574.08,106.00" dur="12.25s" begin="-9.16s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.36" fill="#fff" opacity="0.56" style="filter:none">
+<circle cx="0" cy="0" r="2.40" fill="#fff" opacity="0.45" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 248.99,-6 Q 255.35,50.00 248.99,106.00" dur="15.23s" begin="-10.50s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.47" style="filter:none">
+<circle cx="0" cy="0" r="2.36" fill="#fff" opacity="0.56" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="3.55s" begin="-10.50s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="3.55s" begin="-10.50s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 1000.71,-6 Q 1000.87,50.00 1000.71,106.00" dur="13.21s" begin="-5.41s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.20" fill="#fff" opacity="0.86" style="filter:none">
+<circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.47" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 711.43,-6 Q 702.25,50.00 711.43,106.00" dur="8.35s" begin="-1.74s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.77" fill="#fff" opacity="0.88" style="filter:none">
+<circle cx="0" cy="0" r="2.20" fill="#fff" opacity="0.86" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 1173.84,-6 Q 1182.63,50.00 1173.84,106.00" dur="9.84s" begin="-3.52s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.07" fill="#fff" opacity="0.45" style="filter:none">
+<circle cx="0" cy="0" r="2.77" fill="#fff" opacity="0.88" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 128.62,-6 Q 143.37,50.00 128.62,106.00" dur="14.15s" begin="-4.47s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.51" fill="#fff" opacity="0.68" style="filter:none">
+<circle cx="0" cy="0" r="1.07" fill="#fff" opacity="0.45" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 119.96,-6 Q 104.23,50.00 119.96,106.00" dur="15.90s" begin="-14.12s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.12" fill="#fff" opacity="0.81" style="filter:none">
+<circle cx="0" cy="0" r="1.51" fill="#fff" opacity="0.68" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="5.30s" begin="-14.12s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="5.30s" begin="-14.12s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 707.46,-6 Q 711.84,50.00 707.46,106.00" dur="10.05s" begin="-4.20s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.55" fill="#fff" opacity="0.89" style="filter:none">
+<circle cx="0" cy="0" r="1.12" fill="#fff" opacity="0.81" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 199.12,-6 Q 204.25,50.00 199.12,106.00" dur="16.78s" begin="-5.24s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.65" fill="#fff" opacity="0.82" style="filter:none">
+<circle cx="0" cy="0" r="2.55" fill="#fff" opacity="0.89" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 954.00,-6 Q 937.65,50.00 954.00,106.00" dur="15.60s" begin="-9.44s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.16" fill="#fff" opacity="0.58" style="filter:none">
+<circle cx="0" cy="0" r="1.65" fill="#fff" opacity="0.82" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 628.39,-6 Q 614.82,50.00 628.39,106.00" dur="13.22s" begin="-1.60s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.29" fill="#fff" opacity="0.52" style="filter:none">
+<circle cx="0" cy="0" r="2.16" fill="#fff" opacity="0.58" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 324.97,-6 Q 342.24,50.00 324.97,106.00" dur="16.76s" begin="-0.00s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.97" fill="#fff" opacity="0.62" style="filter:none">
+<circle cx="0" cy="0" r="2.29" fill="#fff" opacity="0.52" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="4.60s" begin="-0.00s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="4.60s" begin="-0.00s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 1033.08,-6 Q 1017.78,50.00 1033.08,106.00" dur="9.31s" begin="-4.18s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.87" style="filter:none">
+<circle cx="0" cy="0" r="1.97" fill="#fff" opacity="0.62" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 939.28,-6 Q 946.18,50.00 939.28,106.00" dur="9.13s" begin="-0.45s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.03" fill="#fff" opacity="0.83" style="filter:none">
+<circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.87" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 892.70,-6 Q 875.97,50.00 892.70,106.00" dur="10.64s" begin="-9.25s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.79" fill="#fff" opacity="0.70" style="filter:none">
+<circle cx="0" cy="0" r="2.03" fill="#fff" opacity="0.83" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 388.04,-6 Q 397.12,50.00 388.04,106.00" dur="11.63s" begin="-11.21s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.57" fill="#fff" opacity="0.69" style="filter:none">
+<circle cx="0" cy="0" r="1.79" fill="#fff" opacity="0.70" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 130.24,-6 Q 117.92,50.00 130.24,106.00" dur="14.41s" begin="-6.17s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.53" fill="#fff" opacity="0.84" style="filter:none">
+<circle cx="0" cy="0" r="2.57" fill="#fff" opacity="0.69" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="3.90s" begin="-6.17s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="3.90s" begin="-6.17s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 1028.20,-6 Q 1016.72,50.00 1028.20,106.00" dur="11.89s" begin="-2.56s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.34" fill="#fff" opacity="0.64" style="filter:none">
+<circle cx="0" cy="0" r="2.53" fill="#fff" opacity="0.84" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 986.96,-6 Q 979.22,50.00 986.96,106.00" dur="14.06s" begin="-3.56s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.93" fill="#fff" opacity="0.82" style="filter:none">
+<circle cx="0" cy="0" r="1.34" fill="#fff" opacity="0.64" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 424.58,-6 Q 441.63,50.00 424.58,106.00" dur="9.69s" begin="-0.26s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.15" fill="#fff" opacity="0.46" style="filter:none">
+<circle cx="0" cy="0" r="1.93" fill="#fff" opacity="0.82" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 484.70,-6 Q 472.29,50.00 484.70,106.00" dur="9.88s" begin="-7.29s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.25" fill="#fff" opacity="0.56" style="filter:none">
+<circle cx="0" cy="0" r="1.15" fill="#fff" opacity="0.46" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 185.12,-6 Q 194.29,50.00 185.12,106.00" dur="16.35s" begin="-2.64s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.50" fill="#fff" opacity="0.54" style="filter:none">
+<circle cx="0" cy="0" r="1.25" fill="#fff" opacity="0.56" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="3.20s" begin="-2.64s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="3.20s" begin="-2.64s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 240.65,-6 Q 243.17,50.00 240.65,106.00" dur="12.68s" begin="-10.15s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.67" fill="#fff" opacity="0.64" style="filter:none">
+<circle cx="0" cy="0" r="1.50" fill="#fff" opacity="0.54" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 917.90,-6 Q 934.58,50.00 917.90,106.00" dur="9.93s" begin="-8.87s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.74" style="filter:none">
+<circle cx="0" cy="0" r="1.67" fill="#fff" opacity="0.64" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 51.98,-6 Q 42.33,50.00 51.98,106.00" dur="14.13s" begin="-9.74s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.54" fill="#fff" opacity="0.61" style="filter:none">
+<circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.74" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 148.24,-6 Q 143.94,50.00 148.24,106.00" dur="10.78s" begin="-2.55s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.84" style="filter:none">
+<circle cx="0" cy="0" r="2.54" fill="#fff" opacity="0.61" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 539.09,-6 Q 526.16,50.00 539.09,106.00" dur="12.04s" begin="-2.28s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.22" fill="#fff" opacity="0.63" style="filter:none">
+<circle cx="0" cy="0" r="2.10" fill="#fff" opacity="0.84" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="4.95s" begin="-2.28s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="4.95s" begin="-2.28s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 12.93,-6 Q 16.93,50.00 12.93,106.00" dur="13.20s" begin="-1.42s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.59" fill="#fff" opacity="0.83" style="filter:none">
+<circle cx="0" cy="0" r="2.22" fill="#fff" opacity="0.63" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 453.29,-6 Q 469.95,50.00 453.29,106.00" dur="15.66s" begin="-2.37s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.06" fill="#fff" opacity="0.47" style="filter:none">
+<circle cx="0" cy="0" r="1.59" fill="#fff" opacity="0.83" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 530.21,-6 Q 515.98,50.00 530.21,106.00" dur="15.82s" begin="-14.71s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.01" fill="#fff" opacity="0.65" style="filter:none">
+<circle cx="0" cy="0" r="2.06" fill="#fff" opacity="0.47" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 32.93,-6 Q 46.63,50.00 32.93,106.00" dur="16.82s" begin="-0.77s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.03" fill="#fff" opacity="0.62" style="filter:none">
+<circle cx="0" cy="0" r="2.01" fill="#fff" opacity="0.65" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 289.30,-6 Q 292.95,50.00 289.30,106.00" dur="13.92s" begin="-5.72s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.60" style="filter:none">
+<circle cx="0" cy="0" r="1.03" fill="#fff" opacity="0.62" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="4.25s" begin="-5.72s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="4.25s" begin="-5.72s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 1003.26,-6 Q 1006.41,50.00 1003.26,106.00" dur="11.70s" begin="-2.28s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.37" fill="#fff" opacity="0.89" style="filter:none">
+<circle cx="0" cy="0" r="1.01" fill="#fff" opacity="0.60" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 81.91,-6 Q 80.42,50.00 81.91,106.00" dur="16.72s" begin="-3.67s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.97" fill="#fff" opacity="0.65" style="filter:none">
+<circle cx="0" cy="0" r="1.37" fill="#fff" opacity="0.89" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 226.08,-6 Q 232.16,50.00 226.08,106.00" dur="11.84s" begin="-8.78s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.77" fill="#fff" opacity="0.58" style="filter:none">
+<circle cx="0" cy="0" r="1.97" fill="#fff" opacity="0.65" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 199.01,-6 Q 181.76,50.00 199.01,106.00" dur="15.84s" begin="-7.15s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.25" fill="#fff" opacity="0.81" style="filter:none">
+<circle cx="0" cy="0" r="1.77" fill="#fff" opacity="0.58" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 339.31,-6 Q 347.61,50.00 339.31,106.00" dur="12.10s" begin="-1.64s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.35" fill="#fff" opacity="0.54" style="filter:none">
+<circle cx="0" cy="0" r="2.25" fill="#fff" opacity="0.81" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="3.55s" begin="-1.64s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="3.55s" begin="-1.64s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 91.40,-6 Q 97.41,50.00 91.40,106.00" dur="10.36s" begin="-1.67s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.63" fill="#fff" opacity="0.64" style="filter:none">
+<circle cx="0" cy="0" r="2.35" fill="#fff" opacity="0.54" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 910.20,-6 Q 912.86,50.00 910.20,106.00" dur="8.16s" begin="-5.78s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.77" fill="#fff" opacity="0.50" style="filter:none">
+<circle cx="0" cy="0" r="1.63" fill="#fff" opacity="0.64" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 81.93,-6 Q 86.46,50.00 81.93,106.00" dur="10.64s" begin="-1.28s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.24" fill="#fff" opacity="0.69" style="filter:none">
+<circle cx="0" cy="0" r="1.77" fill="#fff" opacity="0.50" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 1129.75,-6 Q 1144.07,50.00 1129.75,106.00" dur="13.28s" begin="-5.06s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.23" fill="#fff" opacity="0.89" style="filter:none">
+<circle cx="0" cy="0" r="1.24" fill="#fff" opacity="0.69" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 528.98,-6 Q 523.19,50.00 528.98,106.00" dur="8.19s" begin="-4.45s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.99" fill="#fff" opacity="0.76" style="filter:none">
+<circle cx="0" cy="0" r="2.23" fill="#fff" opacity="0.89" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="5.30s" begin="-4.45s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="5.30s" begin="-4.45s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 747.09,-6 Q 747.76,50.00 747.09,106.00" dur="14.53s" begin="-1.99s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.25" fill="#fff" opacity="0.62" style="filter:none">
+<circle cx="0" cy="0" r="1.99" fill="#fff" opacity="0.76" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 416.78,-6 Q 433.41,50.00 416.78,106.00" dur="10.02s" begin="-8.29s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.70" fill="#fff" opacity="0.85" style="filter:none">
+<circle cx="0" cy="0" r="2.25" fill="#fff" opacity="0.62" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 247.62,-6 Q 238.07,50.00 247.62,106.00" dur="13.00s" begin="-1.54s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.14" fill="#fff" opacity="0.67" style="filter:none">
+<circle cx="0" cy="0" r="2.70" fill="#fff" opacity="0.85" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 141.71,-6 Q 152.26,50.00 141.71,106.00" dur="13.24s" begin="-1.23s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.25" fill="#fff" opacity="0.76" style="filter:none">
+<circle cx="0" cy="0" r="2.14" fill="#fff" opacity="0.67" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 1191.18,-6 Q 1201.97,50.00 1191.18,106.00" dur="14.71s" begin="-8.63s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.75" fill="#fff" opacity="0.75" style="filter:none">
+<circle cx="0" cy="0" r="2.25" fill="#fff" opacity="0.76" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="4.60s" begin="-8.63s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="4.60s" begin="-8.63s" repeatCount="indefinite"/>
+</path>
+</g>
+</g><g>
 <animateMotion path="M 412.95,-6 Q 422.12,50.00 412.95,106.00" dur="11.46s" begin="-9.91s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.62" fill="#fff" opacity="0.68" style="filter:none">
+<circle cx="0" cy="0" r="2.75" fill="#fff" opacity="0.75" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 274.28,-6 Q 284.80,50.00 274.28,106.00" dur="12.46s" begin="-0.78s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.30" fill="#fff" opacity="0.88" style="filter:none">
+<circle cx="0" cy="0" r="1.62" fill="#fff" opacity="0.68" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 163.95,-6 Q 181.28,50.00 163.95,106.00" dur="9.58s" begin="-5.52s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="1.12" fill="#fff" opacity="0.59" style="filter:none">
+<circle cx="0" cy="0" r="1.30" fill="#fff" opacity="0.88" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 532.32,-6 Q 549.25,50.00 532.32,106.00" dur="13.93s" begin="-8.67s" repeatCount="indefinite"/>
-</circle><circle cx="0" cy="0" r="2.09" fill="#fff" opacity="0.74" style="filter:none">
+<circle cx="0" cy="0" r="1.12" fill="#fff" opacity="0.59" style="filter:none"/>
+
+</g><g>
 <animateMotion path="M 1063.23,-6 Q 1079.76,50.00 1063.23,106.00" dur="15.85s" begin="-2.35s" repeatCount="indefinite"/>
-</circle>
+<circle cx="0" cy="0" r="2.09" fill="#fff" opacity="0.74" style="filter:none"/>
+<g class="snow-sparkle" opacity=".12">
+<animate attributeName="opacity" values=".12;.12;1;.12;.12" keyTimes="0;.3;.5;.7;1" dur="3.90s" begin="-2.35s" repeatCount="indefinite"/>
+<circle r="8" fill="url(#christmas-snow-shine)" style="filter:none"/>
+<path d="M 0,-5 L 1.1,-1.1 L 5,0 L 1.1,1.1 L 0,5 L -1.1,1.1 L -5,0 L -1.1,-1.1 Z" fill="#fffbed" style="filter:none">
+<animateTransform attributeName="transform" type="scale" values=".55;.55;1.15;.55;.55" keyTimes="0;.3;.5;.7;1" dur="3.90s" begin="-2.35s" repeatCount="indefinite"/>
+</path>
+</g>
+</g>
 <g transform="translate(0 112)">
 <animateTransform attributeName="transform" type="translate" from="0 112" to="0 -12" dur="1800s" calcMode="linear" fill="freeze"/>
 <path d="M -24,4 Q 144.00,-6 300.00,3 T 600.00,2 T 900.00,4 T 1224.00,2 V 132.00 H -24 Z" fill="#f5faff" style="filter:none"/>
