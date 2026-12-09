@@ -28,7 +28,7 @@
 <line class="border" x1="24" y1="58" x2="266" y2="58" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/>
 <text class="secondary" x="24" y="82" font-size="13" fill="currentColor">A simple yet modern inventory</text><text class="secondary" x="24" y="102" font-size="13" fill="currentColor">manager app made with electro…</text>
 <text class="muted" x="24" y="138" font-size="12" fill="currentColor">JavaScript</text>
-<text class="muted" x="266" y="138" text-anchor="end" font-size="12" fill="currentColor">★ 0   ⑂ 0</text>
+<text class="muted" x="266" y="138" text-anchor="end" font-size="12" fill="currentColor">★ 1   ⑂ 0</text>
 <!-- christmas-snow:start -->
 <defs><clipPath id="christmas-snow-clip"><rect x="0" y="0" width="290" height="160"/></clipPath>
 <radialGradient id="christmas-snow-shine"><stop offset="0" stop-color="#fffbed" stop-opacity=".85"/><stop offset=".35" stop-color="#d9f4ff" stop-opacity=".4"/><stop offset="1" stop-color="#d9f4ff" stop-opacity="0"/></radialGradient></defs>
