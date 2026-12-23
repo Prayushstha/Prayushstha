@@ -37,7 +37,7 @@
 <p align="center">
 <a href="https://github.com/Prayushstha/NoNotion"><img src="./assets/repo-nonotion.svg" alt="NoNotion — desktop productivity and habit tracker" width="32%" /></a>
 <a href="https://github.com/Prayushstha/Inventory-Manager"><img src="./assets/repo-inventory-manager.svg" alt="Inventory Manager — desktop inventory app for real shop use" width="32%" /></a>
-<a href="https://github.com/Prayushstha/Chulo"><img src="./assets/repo-chulo.svg" alt="Chulo — responsive food delivery website" width="32%" /></a>
+<a href="https://github.com/Prayushstha/Hey-Listen-Offline"><img src="./assets/repo-hey-listen-offline.svg" alt="Hey! Listen.- Offline — offline music player for local MP3 files" width="32%" /></a>
 </p>
 
 ---
