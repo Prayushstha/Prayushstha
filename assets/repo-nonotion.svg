@@ -1,21 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="250" height="130" viewBox="0 0 250 130">
 
 <style>
+svg{color:#bdb9bf}
 text{font-family:Arial,sans-serif;fill:#e9e6e2}
 .muted{fill:#b8b4b4;font-family:monospace}
-.bar{fill:#c1bec0}
+.bar{fill:url(#silver)}
+.top{stop-color:#e0ddda}.base{stop-color:#88848e}
 .peak{fill:#d99fa3}
-.rule{stroke:#898589;stroke-opacity:.38}
+.rule{stroke:#898589;stroke-opacity:.30}
 @media(prefers-color-scheme:light){
+ svg{color:#59555c}
  text{fill:#29282c}
  .muted{fill:#605b60}
- .bar{fill:#56535a}
+ .top{stop-color:#454248}.base{stop-color:#8c8990}
  .peak{fill:#99585d}
 }
 </style>
 
 <rect class="rule" x=".5" y=".5" width="249" height="129" rx="10" fill="#91898b" fill-opacity=".065"/>
-<path class="peak" transform="translate(13 14)" style="stroke:currentColor;fill:none;color:#b98083" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M1 9l5 5L17 2"/>
+<path transform="translate(13 14)" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 10v6H2V2h9M6 8l3 3 8-9"/>
 <text x="39" y="30" font-size="18" font-weight="600">NoNotion</text>
 <path class="rule" fill="none" stroke-width="2" d="M223 29l12-12m-11 0h11v11"/>
 <text x="13" y="59" font-size="16">Track habits and productivity</text>

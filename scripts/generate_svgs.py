@@ -65,6 +65,14 @@ text{fill:#27262a;font-family:Arial,sans-serif}
   95% {filter:url(#static3)}
 }
 </style>
+<defs>
+  <linearGradient id="fade"><stop stop-color="black"/><stop offset=".28" stop-color="white"/></linearGradient>
+  <mask id="edge" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fade)"/></mask>
+  <pattern id="scan" width="1" height="4" patternUnits="userSpaceOnUse">
+    <rect width="1" height="1" fill="#211e25" opacity=".095"/>
+  </pattern>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
 """
 
 
@@ -102,8 +110,10 @@ def profile_card(u, total, mobile=False):
 <defs>{filters}</defs>
 <clipPath id="frame"><rect width="450" height="354" rx="12"/></clipPath>
 <g clip-path="url(#frame)">
-<rect width="450" height="354" fill="#d6d5d1"/>
+<rect width="450" height="354" fill="#cccbc7"/>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".14"/>
 <image href="data:image/webp;base64,{portrait}" x="230" y="-1" width="221" height="197"/>
+<rect x="230" y="-1" width="221" height="197" mask="url(#edge)" fill="url(#scan)"/>
 </g>
 <text class="meta" x="22" y="46" style="font-size:16px">@{escape(u['login'])}</text>
 <g style="font:52px Georgia,'Times New Roman',serif;letter-spacing:-2px">
@@ -119,8 +129,10 @@ def profile_card(u, total, mobile=False):
 <defs>{filters}</defs>
 <clipPath id="frame"><rect width="900" height="314" rx="12"/></clipPath>
 <g clip-path="url(#frame)">
-<rect width="900" height="314" fill="#d6d5d1"/>
+<rect width="900" height="314" fill="#cccbc7"/>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".14"/>
 <image href="data:image/webp;base64,{portrait}" x="504" y="-1" width="398" height="355"/>
+<rect x="504" y="-1" width="398" height="355" mask="url(#edge)" fill="url(#scan)"/>
 </g>
 <path fill="#94696a" d="M54 32l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
 <text x="78" y="50" class="meta" style="font-size:16px">@{escape(u['login'])}</text>
@@ -133,15 +145,18 @@ def profile_card(u, total, mobile=False):
 
 DEFS = """
 <style>
+svg{color:#bdb9bf}
 text{font-family:Arial,sans-serif;fill:#e9e6e2}
 .muted{fill:#b8b4b4;font-family:monospace}
-.bar{fill:#c1bec0}
+.bar{fill:url(#silver)}
+.top{stop-color:#e0ddda}.base{stop-color:#88848e}
 .peak{fill:#d99fa3}
-.rule{stroke:#898589;stroke-opacity:.38}
+.rule{stroke:#898589;stroke-opacity:.30}
 @media(prefers-color-scheme:light){
+ svg{color:#59555c}
  text{fill:#29282c}
  .muted{fill:#605b60}
- .bar{fill:#56535a}
+ .top{stop-color:#454248}.base{stop-color:#8c8990}
  .peak{fill:#99585d}
 }
 </style>
@@ -173,6 +188,7 @@ def contrib_bars(cal, mobile=False):
     height = 175 + offset
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
 {DEFS}
+<linearGradient id="silver" x2="0" y2="1"><stop class="top"/><stop class="base" offset="1"/></linearGradient>
 <text x="0" y="20" font-size="16">Weekly commits, PRs, issues &amp; reviews over the last year</text>
 <text class="muted" x="{0 if mobile else 898}" y="{20+offset}" text-anchor="{"start" if mobile else "end"}" font-size="15">{cal['totalContributions']} TOTAL · PEAK WEEK {peak}</text>
 <g transform="translate(0 {offset})">
@@ -184,7 +200,7 @@ def contrib_bars(cal, mobile=False):
 
 # Keep the README's project summaries independent of repository description edits.
 PROJECTS = [
-    ("NoNotion", ["Track habits and productivity", "on your desktop."], "M1 9l5 5L17 2"),
+    ("NoNotion", ["Track habits and productivity", "on your desktop."], "M16 10v6H2V2h9M6 8l3 3 8-9"),
     ("Inventory Manager", ["Manage shop inventory", "from your desktop."], "M1 5l8-4 8 4v9l-8 4-8-4zM1 5l8 4 8-4M9 9v9"),
     ("Hey! Listen Offline", ["Play local MP3 files offline", "on your device."], "M1 7v4M5 3v12M9 0v18M13 4v10M17 6v6"),
 ]
@@ -202,7 +218,7 @@ def repo_card(r, idx, mobile=False):
         return f"""<svg xmlns="http://www.w3.org/2000/svg" width="132" height="184" viewBox="0 0 132 184">
 {DEFS}
 <rect class="rule" x=".5" y=".5" width="131" height="183" rx="8" fill="#91898b" fill-opacity=".065"/>
-<path transform="translate(10 9) scale(.85)" stroke="#b98083" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="{icon}"/>
+<path transform="translate(10 9) scale(.85)" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="{icon}"/>
 {rows(title, 44, 15, 600)}
 {rows(summary, 82, 14, 400)}
 <text class="muted" x="10" y="153" font-size="13">{lang}</text>
@@ -211,7 +227,7 @@ def repo_card(r, idx, mobile=False):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="250" height="130" viewBox="0 0 250 130">
 {DEFS}
 <rect class="rule" x=".5" y=".5" width="249" height="129" rx="10" fill="#91898b" fill-opacity=".065"/>
-<path class="peak" transform="translate(13 14)" style="stroke:currentColor;fill:none;color:#b98083" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="{icon}"/>
+<path transform="translate(13 14)" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="{icon}"/>
 <text x="39" y="30" font-size="18" font-weight="600">{escape(name)}</text>
 <path class="rule" fill="none" stroke-width="2" d="M223 29l12-12m-11 0h11v11"/>
 <text x="13" y="59" font-size="16">{escape(lines[0])}</text>

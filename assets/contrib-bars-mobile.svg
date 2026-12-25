@@ -1,19 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="203" viewBox="0 0 450 203">
 
 <style>
+svg{color:#bdb9bf}
 text{font-family:Arial,sans-serif;fill:#e9e6e2}
 .muted{fill:#b8b4b4;font-family:monospace}
-.bar{fill:#c1bec0}
+.bar{fill:url(#silver)}
+.top{stop-color:#e0ddda}.base{stop-color:#88848e}
 .peak{fill:#d99fa3}
-.rule{stroke:#898589;stroke-opacity:.38}
+.rule{stroke:#898589;stroke-opacity:.30}
 @media(prefers-color-scheme:light){
+ svg{color:#59555c}
  text{fill:#29282c}
  .muted{fill:#605b60}
- .bar{fill:#56535a}
+ .top{stop-color:#454248}.base{stop-color:#8c8990}
  .peak{fill:#99585d}
 }
 </style>
 
+<linearGradient id="silver" x2="0" y2="1"><stop class="top"/><stop class="base" offset="1"/></linearGradient>
 <text x="0" y="20" font-size="16">Weekly commits, PRs, issues &amp; reviews over the last year</text>
 <text class="muted" x="0" y="48" text-anchor="start" font-size="15">809 TOTAL · PEAK WEEK 77</text>
 <g transform="translate(0 28)">
