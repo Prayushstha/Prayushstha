@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="184" viewBox="0 0 132 184">
+
+<style>
+text{font-family:Arial,sans-serif;fill:#e9e6e2}
+.muted{fill:#b8b4b4;font-family:monospace}
+.bar{fill:#c1bec0}
+.peak{fill:#d99fa3}
+.rule{stroke:#898589;stroke-opacity:.38}
+@media(prefers-color-scheme:light){
+ text{fill:#29282c}
+ .muted{fill:#605b60}
+ .bar{fill:#56535a}
+ .peak{fill:#99585d}
+}
+</style>
+
+<rect class="rule" x=".5" y=".5" width="131" height="183" rx="8" fill="#91898b" fill-opacity=".065"/>
+<path transform="translate(10 9) scale(.85)" stroke="#b98083" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1 5l8-4 8 4v9l-8 4-8-4zM1 5l8 4 8-4M9 9v9"/>
+<text x="10" y="44" font-size="15" font-weight="600">Inventory</text><text x="10" y="61" font-size="15" font-weight="600">Manager</text>
+<text x="10" y="82" font-size="14" font-weight="400">Manage shop</text><text x="10" y="99" font-size="14" font-weight="400">inventory from</text><text x="10" y="116" font-size="14" font-weight="400">your desktop.</text>
+<text class="muted" x="10" y="153" font-size="13">JavaScript</text>
+<text class="muted" x="10" y="173" font-size="13">★ 1  ⑂ 0</text>
+</svg>

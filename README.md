@@ -1,54 +1,39 @@
-<div align="center">
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/profile-card-mobile.svg" />
+  <img src="./assets/profile-card.svg" width="100%" alt="Prayush Shrestha (@Prayushstha) — CS student and frontend web developer. Colored ASCII portrait and GitHub stats." />
+</picture>
 
-<img src="./assets/header-wave.svg" alt="Animated minimal wave" width="100%" />
+### Skills
 
-<img src="./assets/profile-card.svg" alt="Prayush Shrestha's GitHub profile card" width="100%" />
+`HTML` `CSS` `JavaScript` `TypeScript` `React` `Vite` `React Native`
 
-</div>
+`Node.js` `PostgreSQL` `SQLite` `Electron` `Godot` `GDScript` `Git`
 
----
+### About Me
 
-## About Me
+I’m a **BSc CSIT student from Nepal**. I build practical web and desktop apps. My main interests are full-stack development and game development.
 
-- BSc CSIT student from Nepal, building practical web and desktop applications.
-- Currently exploring backend development with Node.js and PostgreSQL.
-- Learning Godot and GDScript to get started with game development.
-- Interested in full-stack development, desktop applications, and game development.
-- Future goals: Mobile app development with React Native and game development with Godot/C++.
+**Web** &nbsp; I’m exploring backend development with Node.js and PostgreSQL.
 
----
+**Games** &nbsp; I’m learning to make games with Godot and GDScript.
 
-<div align="center">
-<img src="./assets/contrib-bars.svg" alt="Contribution Activity ? Prayushstha's weekly GitHub contributions over the last year" width="100%" />
-</div>
+**Up next** &nbsp; I want to build mobile apps with React Native and games with Godot and C++.
 
----
-
-## Skills
-
-<div align="center">
-<img src="./assets/skills.svg" alt="HTML, CSS, JavaScript, TypeScript, React, Vite, Node.js, Electron, SQLite, Git" width="100%" />
-</div>
-
----
-
-## Latest Projects
+### Latest Projects
 
 <p align="center">
-<a href="https://github.com/Prayushstha/NoNotion"><img src="./assets/repo-nonotion.svg" alt="NoNotion — desktop productivity and habit tracker" width="32%" /></a>
-<a href="https://github.com/Prayushstha/Inventory-Manager"><img src="./assets/repo-inventory-manager.svg" alt="Inventory Manager — desktop inventory app for real shop use" width="32%" /></a>
-<a href="https://github.com/Prayushstha/Hey-Listen-Offline"><img src="./assets/repo-hey-listen-offline.svg" alt="Hey! Listen.- Offline — offline music player for local MP3 files" width="32%" /></a>
+<a href="https://github.com/Prayushstha/NoNotion"><picture><source media="(max-width: 600px)" srcset="./assets/repo-nonotion-mobile.svg" /><img src="./assets/repo-nonotion.svg" alt="NoNotion — desktop productivity and habit tracker" width="31%" /></picture></a>
+<a href="https://github.com/Prayushstha/Inventory-Manager"><picture><source media="(max-width: 600px)" srcset="./assets/repo-inventory-manager-mobile.svg" /><img src="./assets/repo-inventory-manager.svg" alt="Inventory Manager — desktop inventory app for real shop use" width="31%" /></picture></a>
+<a href="https://github.com/Prayushstha/Hey-Listen-Offline"><picture><source media="(max-width: 600px)" srcset="./assets/repo-hey-listen-offline-mobile.svg" /><img src="./assets/repo-hey-listen-offline.svg" alt="Hey! Listen.- Offline — offline music player for local MP3 files" width="31%" /></picture></a>
 </p>
 
----
+### Contribution Activity
 
-## Connect
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/contrib-bars-mobile.svg" />
+  <img src="./assets/contrib-bars.svg" alt="Prayushstha’s weekly commits, PRs, issues and reviews over the last year" width="100%" />
+</picture>
 
-<div align="center">
+### Connect
 
-<a href="https://github.com/Prayushstha"><img src="https://img.shields.io/badge/GitHub-%40Prayushstha-D4AF37?style=for-the-badge&amp;logo=github&amp;logoColor=FFD700&amp;labelColor=0d0b07" alt="GitHub — @Prayushstha" height="30" /></a>
-<a href="https://www.linkedin.com/in/prayushstha/"><img src="https://img.shields.io/badge/LinkedIn-Prayush_Shrestha-D4AF37?style=for-the-badge&amp;logo=linkedin&amp;logoColor=FFD700&amp;labelColor=0d0b07" alt="LinkedIn — Prayush Shrestha" height="30" /></a>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=60&color=0:8A6508,55:FFD700,100:FFF3B0&animation=twinkling" width="100%" />
-
-</div>
+[GitHub&nbsp;·&nbsp;@Prayushstha&nbsp;↗](https://github.com/Prayushstha) &nbsp; &nbsp; [LinkedIn&nbsp;·&nbsp;Prayush&nbsp;Shrestha&nbsp;↗](https://www.linkedin.com/in/prayushstha/)

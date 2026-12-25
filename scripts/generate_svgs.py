@@ -1,10 +1,4 @@
-"""Generates minimal transparent SVGs for Prayushstha's GitHub profile:
-  assets/profile-card.svg  animated avatar card
-  assets/contrib-bars.svg  weekly contribution BAR graph (last year)
-  assets/skills.svg        minimal skill list
-  assets/currently-building.svg  active development projects
-  assets/repo-<name>.svg   one transparent card per featured repo
-"""
+"""Generate the profile, contribution chart and project cards for README.md."""
 import argparse, os, json, base64, textwrap, urllib.request
 from xml.sax.saxutils import escape
 from pathlib import Path
@@ -12,11 +6,7 @@ from snow_overlay import SNOW_ASSETS, add_snow
 
 USER = os.environ.get("GH_USER", "Prayushstha")
 TOKEN = os.environ.get("GH_TOKEN")
-REPOS = ["NoNotion", "Inventory-Manager", "Chulo"]
-HEADINGS = ["About Me", "Skills", "Latest Projects", "Connect"]
-SKILLS = ["HTML", "CSS", "JavaScript", "TypeScript", "React",
-          "Vite", "Node.js", "Electron", "SQLite", "Git"]
-
+REPOS = ["NoNotion", "Inventory-Manager", "Hey-Listen-Offline"]
 # Active work is independent of the featured repository cards and GitHub API.
 CURRENTLY_BUILDING = [
     {
@@ -47,7 +37,7 @@ def gql(query, variables):
         return json.load(r)["data"]
 
 USER_Q = """query($login:String!){user(login:$login){
-  name login bio avatarUrl followers{totalCount}
+  name login followers{totalCount}
   repositories(ownerAffiliations:OWNER){totalCount}
   contributionsCollection{contributionCalendar{totalContributions
     weeks{contributionDays{date contributionCount}}}}}}"""
@@ -58,162 +48,178 @@ def repos_q():
         for i, n in enumerate(REPOS))
     return f"query($login:String!){{{parts}}}"
 
-def avatar_b64(url):
-    url += ("&" if "?" in url else "?") + "s=260"
-    req = urllib.request.Request(url, headers={"User-Agent": "prayushstha-readme"})
-    with urllib.request.urlopen(req) as r:
-        return f"data:{r.headers.get_content_type()};base64," + base64.b64encode(r.read()).decode()
-
-DEFS = """
-<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-  <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000000" flood-opacity=".12"/>
-</filter>
-<style>
-  svg{color:#FFF3B0;--primary:#FFF3B0;--secondary:#E3D3A0;--muted:#CDB46A;--accent:#FFD700;--gold:#FFD700;--highlight:#FFF3B0;--border:#B8860B}
-  .primary{fill:var(--primary)}
-  .secondary{fill:var(--secondary)}
-  .muted{fill:var(--muted)}
-  .accent{fill:var(--accent)}
-  .gold{fill:var(--gold)}
-  .border{stroke:var(--border)}
-  .frame{stroke:var(--gold)}
-  .r1{stroke:var(--highlight)}
-  .bar{fill:var(--accent)}
-  .peak{fill:var(--gold)}
-  .inactive{fill:var(--border)}
-  @media (prefers-color-scheme:light){
-    svg{color:#2B2208;--primary:#2B2208;--secondary:#66521C;--muted:#7C6324;--accent:#8A6508;--gold:#8A6508;--highlight:#B8860B;--border:#B8860B}
-  }
-  text,image,circle,path,.b{filter:url(#shadow)}
-</style>
-"""
-# Dark palette targets GitHub's #0D1117 interface without painting a background.
-# Light-mode overrides retain warm gold accents with stronger contrast.
 FONT = "font-family:'Segoe UI',Helvetica,Arial,sans-serif;"
 
-def card_bg(w, h, r=22):
-    return ""
+
+PROFILE_STYLE = """
+<style>
+text{fill:#27262a;font-family:Arial,sans-serif}
+.meta{fill:#554e4d;font:13px monospace;letter-spacing:1px}
+@media (prefers-reduced-motion: no-preference) {
+  image {animation: interference 5s steps(1,end) infinite}
+}
+@keyframes interference {
+  0%, 96%, 99%, 100% {filter:none}
+  93%, 97% {filter:url(#static1)}
+  94%, 98% {filter:url(#static2)}
+  95% {filter:url(#static3)}
+}
+</style>
+"""
 
 
-def profile_card(u, total):
-    W, H = 900, 280
+def static_filter(seed, strength):
+    # Shift horizontal strips, then blend monochrome noise into the ink only.
+    return f"""<filter id="static{seed}" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0 .12" seed="{seed}"/>
+  <feColorMatrix values="1 0 0 0 0  0 0 0 0 .5  0 0 0 0 0  0 0 0 0 1" result="strips"/>
+  <feDisplacementMap in="SourceGraphic" in2="strips" scale="{strength}"
+                     xChannelSelector="R" yChannelSelector="G" result="shifted"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".43 .72" seed="{seed}"/>
+  <feColorMatrix values="4 0 0 0 -1.5  4 0 0 0 -1.5  4 0 0 0 -1.5  0 0 0 0 .32"/>
+  <feComposite in2="shifted" operator="atop"/>
+</filter>"""
+
+
+def profile_card(u, total, mobile=False):
+    portrait = base64.b64encode(Path("assets/portrait.webp").read_bytes()).decode()
+    filters = "".join(static_filter(i, scale * (.65 if mobile else 1))
+                      for i, scale in enumerate((10, 18, 7), 1))
     name = escape(u["name"] or u["login"])
-    bio = escape((u["bio"] or "CSIT student from Nepal | Frontend developer")[:80])
-    css = """
-    text{%s}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .r1{transform-origin:150px 140px;animation:spin 14s linear infinite}
-    .avatar-haze{filter:none}
-    @keyframes rise{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-    .t{animation:rise .9s ease-out both}
-    """ % FONT
-    stats = [("Repos", u["repositories"]["totalCount"]), ("Followers", u["followers"]["totalCount"]),
-             ("Contributions / yr", total)]
-    stat_svg = ""
-    for i, (k, v) in enumerate(stats):
-        x = 330 + i * 190
-        tone = "gold" if i == 2 else "accent"
-        stat_svg += (f'<g class="t" style="animation-delay:{.6+i*.15}s">'
-                     f'<rect class="border" x="{x}" y="190" width="170" height="62" rx="14" fill="none" stroke="#B8860B"/>'
-                     f'<text class="{tone}" x="{x+85}" y="219" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">{v}</text>'
-                     f'<text class="muted" x="{x+85}" y="240" text-anchor="middle" font-size="11" fill="currentColor" letter-spacing="1">{k.upper()}</text></g>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<defs>{DEFS}<clipPath id="c"><circle cx="150" cy="140" r="106"/></clipPath>
-<radialGradient id="avatar-haze">
-  <stop offset="0" stop-color="#FFD700" stop-opacity=".04"/>
-  <stop offset=".74" stop-color="#FFD700" stop-opacity=".14"/>
-  <stop offset="1" stop-color="#FFD700" stop-opacity="0"/>
-</radialGradient><style>{css}</style></defs>
-<circle class="avatar-haze" cx="150" cy="140" r="136" fill="url(#avatar-haze)"/>
-<image href="{avatar_b64(u['avatarUrl'])}" x="44" y="34" width="212" height="212" clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>
-<circle class="frame" cx="150" cy="140" r="108" fill="none" stroke="#FFD700" stroke-width="1.5"/>
-<circle class="r1" cx="150" cy="140" r="120" fill="none" stroke="#FFF3B0" stroke-width="1.5" stroke-dasharray="40 14 8 14" stroke-linecap="round"/>
-<text class="t primary" x="330" y="95" font-size="44" font-weight="800" fill="currentColor">{name}</text>
-<text class="t accent" style="animation-delay:.2s" x="332" y="125" font-size="17" fill="currentColor">@{escape(u['login'])}</text>
-<text class="t secondary" style="animation-delay:.4s" x="332" y="160" font-size="15" fill="currentColor">{bio}</text>
-{stat_svg}
+    bio = "CS student · Frontend web developer"
+    stats = [(44, "REPOS", u["repositories"]["totalCount"]),
+             (157, "FOLLOWERS", u["followers"]["totalCount"]),
+             (305, "CONTRIBUTIONS / YR", total)]
+    details = "".join(f'<text x="{x}" y="246" font-size="28">{value}</text>'
+                      f'<text class="meta" x="{x}" y="269">{label}</text>'
+                      for x, label, value in stats)
+    if mobile:
+        lines = textwrap.wrap(bio, 46)
+        summary = "".join(f'<text x="22" y="{221+i*21}" font-size="16">{escape(line)}</text>'
+                          for i, line in enumerate(lines))
+        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="450" height="354" viewBox="0 0 450 354">
+{PROFILE_STYLE}
+<defs>{filters}</defs>
+<clipPath id="frame"><rect width="450" height="354" rx="12"/></clipPath>
+<g clip-path="url(#frame)">
+<rect width="450" height="354" fill="#d6d5d1"/>
+<image href="data:image/webp;base64,{portrait}" x="230" y="-1" width="221" height="197"/>
+</g>
+<text class="meta" x="22" y="46" style="font-size:16px">@{escape(u['login'])}</text>
+<g style="font:52px Georgia,'Times New Roman',serif;letter-spacing:-2px">
+<text x="20" y="109" style="font:inherit">{name.split(" ",1)[0]}</text>
+<text x="20" y="160" style="font:inherit">{name.partition(" ")[2]}</text>
+</g>
+{summary}
+<path stroke="#aba6a3" d="M22 266H428"/>
+<g transform="translate(-14 82) scale(.88 .95)">{details}</g>
+</svg>"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 314" width="900" height="314">
+{PROFILE_STYLE}
+<defs>{filters}</defs>
+<clipPath id="frame"><rect width="900" height="314" rx="12"/></clipPath>
+<g clip-path="url(#frame)">
+<rect width="900" height="314" fill="#d6d5d1"/>
+<image href="data:image/webp;base64,{portrait}" x="504" y="-1" width="398" height="355"/>
+</g>
+<path fill="#94696a" d="M54 32l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+<text x="78" y="50" class="meta" style="font-size:16px">@{escape(u['login'])}</text>
+<text x="41" y="125" style="font:60px Georgia,'Times New Roman',serif;letter-spacing:-2px">{name}</text>
+<text x="44" y="161" font-size="16">{escape(bio)}</text>
+<path stroke="#aba6a3" d="M44 196H492"/>
+{details}
 </svg>"""
 
-def contrib_bars(cal):
+
+DEFS = """
+<style>
+text{font-family:Arial,sans-serif;fill:#e9e6e2}
+.muted{fill:#b8b4b4;font-family:monospace}
+.bar{fill:#c1bec0}
+.peak{fill:#d99fa3}
+.rule{stroke:#898589;stroke-opacity:.38}
+@media(prefers-color-scheme:light){
+ text{fill:#29282c}
+ .muted{fill:#605b60}
+ .bar{fill:#56535a}
+ .peak{fill:#99585d}
+}
+</style>
+"""
+
+
+def contrib_bars(cal, mobile=False):
     weeks = cal["weeks"]
     counts = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
-    W, H, L, R, T, B = 900, 260, 8, 8, 80, 38
-    ch = H - T - B
-    n = len(counts); slot = (W - L - R) / n; bw = slot * 0.66
-    mx = max(counts) or 1
-    css = """
-    text{%s}
-    @keyframes grow{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
-    @keyframes fade{from{opacity:0}to{opacity:1}}
-    .b{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
-    .f{animation:fade 1.2s ease-out both}
-    """ % FONT
-    bars, labels, prev = "", "", None
-    months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-    for i, (c, w) in enumerate(zip(counts, weeks)):
-        h = max(4, c / mx * ch) if c else 4
-        x = L + i * slot + (slot - bw) / 2
-        y = T + ch - h
-        # Keep bar geometry and totals unchanged; encode activity with intensity.
-        op = .35 + .65 * c / mx if c else .25
-        tone = "inactive" if not c else "peak" if c == mx else "bar"
-        bars += (f'<rect class="b {tone}" style="animation-delay:{i*0.018:.3f}s" x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" '
-                 f'height="{h:.1f}" rx="{min(3,bw/2):.1f}" fill="currentColor" opacity="{op}"><title>{c} contributions</title></rect>')
-        month = w["contributionDays"][0]["date"][5:7]
-        if month != prev:
-            labels += f'<text class="muted" x="{x:.1f}" y="{H-12}" font-size="11" fill="currentColor">{months[int(month)-1]}</text>'
+    peak = max(counts)
+    width = 450 if mobile else 900
+    slot = (width - 24) / len(weeks)
+    bars, labels = [], []
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    prev, last_label = None, -6
+    for i, (count, week) in enumerate(zip(counts, weeks)):
+        x = 2 + i * slot
+        h = max(3, count / (peak or 1) * 90)
+        tone = "peak" if count and count == peak else "bar"
+        opacity = .45 + .55 * count / peak if count else .25
+        bars.append(f'<rect class="{tone}" x="{x:.1f}" y="{141-h:.1f}" width="{slot*.66:.1f}" '
+                    f'height="{h:.1f}" rx="2" opacity="{opacity:.2f}"><title>{count} contributions</title></rect>')
+        month = int(week["contributionDays"][0]["date"][5:7])
+        if month != prev and (i == 0 or i > 1) and (not mobile or i == 0 or i - last_label >= 6):
+            last_label = i
+            labels.append(f'<text class="muted" x="{x:.1f}" y="165" font-size="14">{months[month-1]}</text>')
             prev = month
-    grid = "".join(f'<line class="border" x1="{L}" x2="{W-R}" y1="{T+ch*k/4:.1f}" y2="{T+ch*k/4:.1f}" stroke="#B8860B" stroke-opacity=".4" stroke-dasharray="3 5"/>' for k in range(5))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<defs>{DEFS}<style>{css}</style></defs>
-{card_bg(W,H)}
-<text class="f accent" x="{L}" y="28" font-size="24" font-weight="700" fill="currentColor">Contribution Activity</text>
-<text class="f secondary" x="{L}" y="50" font-size="12" fill="currentColor">Weekly commits, PRs, issues &amp; reviews over the last year</text>
-<text class="f accent" x="{W-R}" y="28" text-anchor="end" font-size="26" font-weight="800" fill="currentColor">{cal['totalContributions']}</text>
-<text class="f muted" x="{W-R}" y="50" text-anchor="end" font-size="11" fill="currentColor" letter-spacing="1">TOTAL · PEAK WEEK {max(counts)}</text>
-{grid}{bars}{labels}
+    offset = 28 if mobile else 0
+    height = 175 + offset
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+{DEFS}
+<text x="0" y="20" font-size="16">Weekly commits, PRs, issues &amp; reviews over the last year</text>
+<text class="muted" x="{0 if mobile else 898}" y="{20+offset}" text-anchor="{"start" if mobile else "end"}" font-size="15">{cal['totalContributions']} TOTAL · PEAK WEEK {peak}</text>
+<g transform="translate(0 {offset})">
+<path class="rule" stroke-dasharray="3 5" d="M0 51H900M0 96H900"/>
+{''.join(bars)}
+{''.join(labels)}</g>
 </svg>"""
 
-def skills_svg():
-    W, H = 900, 160
-    css = "text{%s}" % FONT
-    parts = ""
-    for row in range(0, len(SKILLS), 5):
-        chips = ""
-        for i, s in enumerate(SKILLS[row:row+5]):
-            if i:
-                chips += '<tspan class="muted" dx="16" font-weight="300" fill="currentColor">||</tspan>'
-            chips += f'<tspan dx="{16 if i else 0}">{escape(s)}</tspan>'
-        parts += f'<text class="primary" x="{W/2}" y="{82 + (row//5)*42}" text-anchor="middle" font-size="22" font-weight="600" fill="currentColor">{chips}</text>'
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<defs>{DEFS}
-<style>{css}</style></defs>
-{card_bg(W,H)}
-<text class="accent" x="{W/2}" y="40" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3" fill="currentColor">LANGUAGES &amp; TECH</text>
-{parts}
+
+# Keep the README's project summaries independent of repository description edits.
+PROJECTS = [
+    ("NoNotion", ["Track habits and productivity", "on your desktop."], "M1 9l5 5L17 2"),
+    ("Inventory Manager", ["Manage shop inventory", "from your desktop."], "M1 5l8-4 8 4v9l-8 4-8-4zM1 5l8 4 8-4M9 9v9"),
+    ("Hey! Listen Offline", ["Play local MP3 files offline", "on your device."], "M1 7v4M5 3v12M9 0v18M13 4v10M17 6v6"),
+]
+
+
+def repo_card(r, idx, mobile=False):
+    name, lines, icon = PROJECTS[idx]
+    lang = escape((r.get("primaryLanguage") or {}).get("name", ""))
+    if mobile:
+        title = textwrap.wrap(name, 12)
+        summary = textwrap.wrap(" ".join(lines), 15)
+        def rows(parts, y, size, weight):
+            return "".join(f'<text x="10" y="{y+i*17}" font-size="{size}" font-weight="{weight}">{escape(part)}</text>'
+                           for i, part in enumerate(parts))
+        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="132" height="184" viewBox="0 0 132 184">
+{DEFS}
+<rect class="rule" x=".5" y=".5" width="131" height="183" rx="8" fill="#91898b" fill-opacity=".065"/>
+<path transform="translate(10 9) scale(.85)" stroke="#b98083" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="{icon}"/>
+{rows(title, 44, 15, 600)}
+{rows(summary, 82, 14, 400)}
+<text class="muted" x="10" y="153" font-size="13">{lang}</text>
+<text class="muted" x="10" y="173" font-size="13">★ {r['stargazerCount']}  ⑂ {r['forkCount']}</text>
+</svg>"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="250" height="130" viewBox="0 0 250 130">
+{DEFS}
+<rect class="rule" x=".5" y=".5" width="249" height="129" rx="10" fill="#91898b" fill-opacity=".065"/>
+<path class="peak" transform="translate(13 14)" style="stroke:currentColor;fill:none;color:#b98083" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="{icon}"/>
+<text x="39" y="30" font-size="18" font-weight="600">{escape(name)}</text>
+<path class="rule" fill="none" stroke-width="2" d="M223 29l12-12m-11 0h11v11"/>
+<text x="13" y="59" font-size="16">{escape(lines[0])}</text>
+<text x="13" y="79" font-size="16">{escape(lines[1])}</text>
+<text class="muted" x="13" y="111" font-size="14">{lang}</text>
+<text class="muted" x="237" y="111" text-anchor="end" font-size="14">★ {r['stargazerCount']}  ⑂ {r['forkCount']}</text>
 </svg>"""
 
-def repo_card(r, idx):
-    W, H = 290, 160
-    name = escape(r["name"])
-    name_size = min(22, int(240 / (len(r["name"]) * .62)))
-    desc = r.get("description") or "No description yet."
-    lines = textwrap.wrap(desc, 32)
-    if len(lines) > 2:
-        lines = lines[:2]; lines[1] = lines[1][:29].rstrip() + "…"
-    lang = (r.get("primaryLanguage") or {}).get("name", "")
-    css = "text{%s}" % FONT
-    desc_svg = "".join(f'<text class="secondary" x="24" y="{82+i*20}" font-size="13" fill="currentColor">{escape(l)}</text>' for i, l in enumerate(lines))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<defs>{DEFS}<style>{css}</style></defs>
-<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="20" fill="#FFD700" fill-opacity=".035"/>
-<rect class="border" x="1" y="1" width="{W-2}" height="{H-2}" rx="20" fill="none" stroke="#B8860B" stroke-opacity=".5" stroke-width="1"/>
-<text class="accent" x="24" y="44" font-size="{name_size}" font-weight="800" fill="currentColor">{name}</text>
-<line class="border" x1="24" y1="58" x2="266" y2="58" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/>
-{desc_svg}
-<text class="muted" x="24" y="138" font-size="12" fill="currentColor">{escape(lang)}</text>
-<text class="muted" x="266" y="138" text-anchor="end" font-size="12" fill="currentColor">★ {r['stargazerCount']}   ⑂ {r['forkCount']}</text>
-</svg>"""
 
 def currently_building_svg(stacked=False):
     # A separate mobile source avoids shrinking desktop text on small screens.
@@ -270,13 +276,6 @@ def currently_building_svg(stacked=False):
 </svg>'''
 
 
-def section_heading(title):
-    width = len(title) * 17
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="30" viewBox="0 0 {width} 30">
-<defs>{DEFS}</defs>
-<text class="accent" x="0" y="23" font-size="24" font-weight="600" style="{FONT}">{escape(title)}</text>
-</svg>'''
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--currently-building-only", action="store_true",
@@ -292,8 +291,6 @@ def main():
         return
     os.makedirs("assets", exist_ok=True)
     def w(p, s):
-        if Path(p).name in SNOW_ASSETS:
-            s = add_snow(s)
         Path(p).write_text(s, encoding="utf-8")
     w("assets/currently-building.svg", currently_building_svg())
     w("assets/currently-building-mobile.svg", currently_building_svg(stacked=True))
@@ -304,13 +301,13 @@ def main():
     cal = u["contributionsCollection"]["contributionCalendar"]
     rd = gql(repos_q(), {"login": USER})
     w("assets/profile-card.svg", profile_card(u, cal["totalContributions"]))
+    w("assets/profile-card-mobile.svg", profile_card(u, cal["totalContributions"], mobile=True))
     w("assets/contrib-bars.svg", contrib_bars(cal))
-    w("assets/skills.svg", skills_svg())
-    for title in HEADINGS:
-        w(f"assets/heading-{title.lower().replace(' ', '-')}.svg", section_heading(title))
+    w("assets/contrib-bars-mobile.svg", contrib_bars(cal, mobile=True))
     for i, n in enumerate(REPOS):
         r = rd.get(f"r{i}") or {"name": n, "description": None, "stargazerCount": 0, "forkCount": 0}
         w(f"assets/repo-{n.lower()}.svg", repo_card(r, i))
+        w(f"assets/repo-{n.lower()}-mobile.svg", repo_card(r, i, mobile=True))
     print("done")
 
 
