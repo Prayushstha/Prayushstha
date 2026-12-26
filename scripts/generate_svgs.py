@@ -2,6 +2,7 @@
 import argparse, os, json, base64, textwrap, urllib.request
 from xml.sax.saxutils import escape
 from pathlib import Path
+from datetime import date
 from snow_overlay import SNOW_ASSETS, add_snow
 
 USER = os.environ.get("GH_USER", "Prayushstha")
@@ -40,7 +41,7 @@ USER_Q = """query($login:String!){user(login:$login){
   name login followers{totalCount}
   repositories(ownerAffiliations:OWNER){totalCount}
   contributionsCollection{contributionCalendar{totalContributions
-    weeks{contributionDays{date contributionCount}}}}}}"""
+    weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
 
 def repos_q():
     parts = "".join(
@@ -148,54 +149,77 @@ DEFS = """
 svg{color:#bdb9bf}
 text{font-family:Arial,sans-serif;fill:#e9e6e2}
 .muted{fill:#b8b4b4;font-family:monospace}
-.bar{fill:url(#silver)}
-.top{stop-color:#e0ddda}.base{stop-color:#88848e}
-.peak{fill:#d99fa3}
 .rule{stroke:#898589;stroke-opacity:.30}
 @media(prefers-color-scheme:light){
  svg{color:#59555c}
  text{fill:#29282c}
  .muted{fill:#605b60}
- .top{stop-color:#454248}.base{stop-color:#8c8990}
- .peak{fill:#99585d}
 }
 </style>
 """
 
 
-def contrib_bars(cal, mobile=False):
+LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
+
+
+def contribution_grid(cal, mobile=False):
     weeks = cal["weeks"]
-    counts = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
-    peak = max(counts)
-    width = 450 if mobile else 900
-    slot = (width - 24) / len(weeks)
-    bars, labels = [], []
-    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-    prev, last_label = None, -6
-    for i, (count, week) in enumerate(zip(counts, weeks)):
-        x = 2 + i * slot
-        h = max(3, count / (peak or 1) * 90)
-        tone = "peak" if count and count == peak else "bar"
-        opacity = .45 + .55 * count / peak if count else .25
-        bars.append(f'<rect class="{tone}" x="{x:.1f}" y="{141-h:.1f}" width="{slot*.66:.1f}" '
-                    f'height="{h:.1f}" rx="2" opacity="{opacity:.2f}"><title>{count} contributions</title></rect>')
-        month = int(week["contributionDays"][0]["date"][5:7])
-        if month != prev and (i == 0 or i > 1) and (not mobile or i == 0 or i - last_label >= 6):
-            last_label = i
-            labels.append(f'<text class="muted" x="{x:.1f}" y="165" font-size="14">{months[month-1]}</text>')
-            prev = month
-    offset = 28 if mobile else 0
-    height = 175 + offset
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-{DEFS}
-<linearGradient id="silver" x2="0" y2="1"><stop class="top"/><stop class="base" offset="1"/></linearGradient>
-<text x="0" y="20" font-size="16">Weekly commits, PRs, issues &amp; reviews over the last year</text>
-<text class="muted" x="{0 if mobile else 898}" y="{20+offset}" text-anchor="{"start" if mobile else "end"}" font-size="15">{cal['totalContributions']} TOTAL · PEAK WEEK {peak}</text>
-<g transform="translate(0 {offset})">
-<path class="rule" stroke-dasharray="3 5" d="M0 51H900M0 96H900"/>
-{''.join(bars)}
-{''.join(labels)}</g>
-</svg>"""
+    split = (len(weeks) + 1) // 2
+    panels = [weeks[:split], weeks[split:]] if mobile else [weeks]
+    step = 16
+    width = 42 + step * len(panels[0])
+    height = 48 + 154 * len(panels)
+    peak = max(sum(day["contributionCount"] for day in week["contributionDays"])
+               for week in weeks)
+    parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+<title>{cal['totalContributions']} contributions in the last year</title>
+<style>
+text{{font:14px Arial,sans-serif;fill:#bcb9bc}}
+.total{{font-size:16px;fill:#ebe8e6}}
+svg{{--glow:#d3bec350;--shine:1.18}}
+@media(prefers-reduced-motion:no-preference){{
+ .week{{animation:wave 8s ease-in-out var(--offset) infinite}}
+}}
+@keyframes wave{{
+ 0%,20%,100%{{transform:none;filter:none}}
+ 8%{{transform:translateY(-2.5px);filter:brightness(var(--shine)) drop-shadow(0 0 2px var(--glow))}}
+ 15%{{transform:translateY(.8px);filter:none}}
+}}
+.l0{{fill:#22262c}} .l1{{fill:#55555e}} .l2{{fill:#89858f}} .l3{{fill:#c4c0bf}} .l4{{fill:#d99fa3}}
+@media(prefers-color-scheme:light){{
+ svg{{--glow:#85596940;--shine:.89}}
+ text{{fill:#59565b}} .total{{fill:#29282c}}
+ .l0{{fill:#ecebed}} .l1{{fill:#c1bec4}} .l2{{fill:#928f98}} .l3{{fill:#5e5b65}} .l4{{fill:#984e59}}
+}}
+</style>
+<text class="total" x="0" y="17">{cal['totalContributions']:,} contributions in the last year</text>
+<text x="{width-3}" y="17" text-anchor="end">Peak week · {peak}</text>"""]
+    for panel, columns in enumerate(panels):
+        top = 52 + panel * 154
+        for row, name in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+            parts.append(f'<text x="0" y="{top + row*step + 11}">{name}</text>')
+        last_label = -3
+        for col, week in enumerate(columns):
+            x = 42 + col * step
+            # Stagger weeks while keeping month labels and the legend stationary.
+            offset = col * 6 / len(columns)
+            cells = []
+            for day in week["contributionDays"]:
+                when = date.fromisoformat(day["date"])
+                row = (when.weekday() + 1) % 7
+                if when.day == 1 and col - last_label >= 3 and col < len(columns)-1:
+                    parts.append(f'<text x="{x}" y="{top-9}">{when:%b}</text>')
+                    last_label = col
+                level = LEVELS.index(day["contributionLevel"])
+                count = day["contributionCount"]
+                cells.append(f'<rect x="{x}" y="{top + row*step}" width="13" height="13" rx="2.5" '
+                             f'class="l{level}"><title>{when}: {count} contributions</title></rect>')
+            parts.append(f'<g class="week" style="--offset:{offset:.3f}s">{"".join(cells)}</g>')
+    parts.append(f'<g transform="translate({width-158} {height-18})"><text y="11">Less</text>')
+    for level in range(len(LEVELS)):
+        parts.append(f'<rect x="{37+16*level}" width="13" height="13" rx="2.5" class="l{level}"/>')
+    parts.append('<text x="122" y="11">More</text></g></svg>')
+    return "\n".join(parts)
 
 
 # Keep the README's project summaries independent of repository description edits.
@@ -318,8 +342,8 @@ def main():
     rd = gql(repos_q(), {"login": USER})
     w("assets/profile-card.svg", profile_card(u, cal["totalContributions"]))
     w("assets/profile-card-mobile.svg", profile_card(u, cal["totalContributions"], mobile=True))
-    w("assets/contrib-bars.svg", contrib_bars(cal))
-    w("assets/contrib-bars-mobile.svg", contrib_bars(cal, mobile=True))
+    w("assets/contrib-grid.svg", contribution_grid(cal))
+    w("assets/contrib-grid-mobile.svg", contribution_grid(cal, mobile=True))
     for i, n in enumerate(REPOS):
         r = rd.get(f"r{i}") or {"name": n, "description": None, "stargazerCount": 0, "forkCount": 0}
         w(f"assets/repo-{n.lower()}.svg", repo_card(r, i))

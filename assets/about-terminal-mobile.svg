@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="670" viewBox="0 0 450 670">
+<title>About Me — prayush\~\codes\readme.md</title>
+<style>
+svg{--cycle:18.5s}
+text{font:16px 'Liberation Mono','DejaVu Sans Mono',monospace;fill:#e5e3e0}
+.label{fill:#d7a3a4;font-weight:bold}
+.selection,.covers,.cursor{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .covers{display:inline}
+  .output{animation:delete var(--cycle) step-end infinite}
+  .selection{display:inline;animation:select var(--cycle) step-end infinite}
+  .cursor{display:inline;animation:read var(--cycle) step-end infinite}
+  .cursor rect{animation:blink var(--cycle) step-end infinite}
+}
+@keyframes delete{0%{opacity:1} 94.59449%,100%{opacity:0}}
+@keyframes select{0%{opacity:0} 89.18909%{opacity:1} 94.59449%,100%{opacity:0}}
+@keyframes read{0%{opacity:0} 8.10801%{opacity:1} 89.18909%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.covers *{animation:none!important}}
+@keyframes blink{8.10801% {opacity:1}10.81071% {opacity:0}13.51341% {opacity:1}16.21612% {opacity:0}18.91882% {opacity:1}21.62152% {opacity:0}24.32422% {opacity:1}27.02693% {opacity:0}29.72963% {opacity:1}32.43233% {opacity:0}35.13504% {opacity:1}37.83774% {opacity:0}40.54044% {opacity:1}43.24314% {opacity:0}45.94585% {opacity:1}48.64855% {opacity:0}51.35125% {opacity:1}54.05395% {opacity:0}56.75666% {opacity:1}59.45936% {opacity:0}62.16206% {opacity:1}64.86476% {opacity:0}67.56747% {opacity:1}70.27017% {opacity:0}72.97287% {opacity:1}75.67558% {opacity:0}78.37828% {opacity:1}81.08098% {opacity:0}83.78368% {opacity:1}86.48639% {opacity:0}}
+@keyframes type0 {
+  0%, 0.00000% {transform:translateX(0)}
+  0.15606%, 100% {transform:translateX(124.8px)}
+}
+@keyframes mask0 {0% {opacity:1} 0.15606%,100% {opacity:0}}
+@keyframes caret0 {
+  0% {opacity:0} 0.00000% {opacity:1} 0.15606%,100% {opacity:0}
+}
+@keyframes type1 {
+  0%, 0.15606% {transform:translateX(0)}
+  0.27618%, 100% {transform:translateX(96px)}
+}
+@keyframes mask1 {0% {opacity:1} 0.27618%,100% {opacity:0}}
+@keyframes caret1 {
+  0% {opacity:0} 0.15606% {opacity:1} 0.27618%,100% {opacity:0}
+}
+@keyframes type2 {
+  0%, 0.27618% {transform:translateX(0)}
+  0.76867%, 100% {transform:translateX(393.6px)}
+}
+@keyframes mask2 {0% {opacity:1} 0.76867%,100% {opacity:0}}
+@keyframes caret2 {
+  0% {opacity:0} 0.27618% {opacity:1} 0.76867%,100% {opacity:0}
+}
+@keyframes type3 {
+  0%, 0.76867% {transform:translateX(0)}
+  1.22513%, 100% {transform:translateX(364.8px)}
+}
+@keyframes mask3 {0% {opacity:1} 1.22513%,100% {opacity:0}}
+@keyframes caret3 {
+  0% {opacity:0} 0.76867% {opacity:1} 1.22513%,100% {opacity:0}
+}
+@keyframes type4 {
+  0%, 1.22513% {transform:translateX(0)}
+  1.63353%, 100% {transform:translateX(326.4px)}
+}
+@keyframes mask4 {0% {opacity:1} 1.63353%,100% {opacity:0}}
+@keyframes caret4 {
+  0% {opacity:0} 1.22513% {opacity:1} 1.63353%,100% {opacity:0}
+}
+@keyframes type5 {
+  0%, 1.63353% {transform:translateX(0)}
+  2.02993%, 100% {transform:translateX(316.8px)}
+}
+@keyframes mask5 {0% {opacity:1} 2.02993%,100% {opacity:0}}
+@keyframes caret5 {
+  0% {opacity:0} 1.63353% {opacity:1} 2.02993%,100% {opacity:0}
+}
+@keyframes type6 {
+  0%, 2.02993% {transform:translateX(0)}
+  2.10200%, 100% {transform:translateX(57.6px)}
+}
+@keyframes mask6 {0% {opacity:1} 2.10200%,100% {opacity:0}}
+@keyframes caret6 {
+  0% {opacity:0} 2.02993% {opacity:1} 2.10200%,100% {opacity:0}
+}
+@keyframes type7 {
+  0%, 2.10200% {transform:translateX(0)}
+  2.58248%, 100% {transform:translateX(384px)}
+}
+@keyframes mask7 {0% {opacity:1} 2.58248%,100% {opacity:0}}
+@keyframes caret7 {
+  0% {opacity:0} 2.10200% {opacity:1} 2.58248%,100% {opacity:0}
+}
+@keyframes type8 {
+  0%, 2.58248% {transform:translateX(0)}
+  2.96687%, 100% {transform:translateX(307.2px)}
+}
+@keyframes mask8 {0% {opacity:1} 2.96687%,100% {opacity:0}}
+@keyframes caret8 {
+  0% {opacity:0} 2.58248% {opacity:1} 2.96687%,100% {opacity:0}
+}
+@keyframes type9 {
+  0%, 2.96687% {transform:translateX(0)}
+  3.44735%, 100% {transform:translateX(384px)}
+}
+@keyframes mask9 {0% {opacity:1} 3.44735%,100% {opacity:0}}
+@keyframes caret9 {
+  0% {opacity:0} 2.96687% {opacity:1} 3.44735%,100% {opacity:0}
+}
+@keyframes type10 {
+  0%, 3.44735% {transform:translateX(0)}
+  3.90380%, 100% {transform:translateX(364.8px)}
+}
+@keyframes mask10 {0% {opacity:1} 3.90380%,100% {opacity:0}}
+@keyframes caret10 {
+  0% {opacity:0} 3.44735% {opacity:1} 3.90380%,100% {opacity:0}
+}
+@keyframes type11 {
+  0%, 3.90380% {transform:translateX(0)}
+  4.15606%, 100% {transform:translateX(201.6px)}
+}
+@keyframes mask11 {0% {opacity:1} 4.15606%,100% {opacity:0}}
+@keyframes caret11 {
+  0% {opacity:0} 3.90380% {opacity:1} 4.15606%,100% {opacity:0}
+}
+@keyframes type12 {
+  0%, 4.15606% {transform:translateX(0)}
+  4.31221%, 100% {transform:translateX(124.8px)}
+}
+@keyframes mask12 {0% {opacity:1} 4.31221%,100% {opacity:0}}
+@keyframes caret12 {
+  0% {opacity:0} 4.15606% {opacity:1} 4.31221%,100% {opacity:0}
+}
+@keyframes type13 {
+  0%, 4.31221% {transform:translateX(0)}
+  4.81672%, 100% {transform:translateX(403.2px)}
+}
+@keyframes mask13 {0% {opacity:1} 4.81672%,100% {opacity:0}}
+@keyframes caret13 {
+  0% {opacity:0} 4.31221% {opacity:1} 4.81672%,100% {opacity:0}
+}
+@keyframes type14 {
+  0%, 4.81672% {transform:translateX(0)}
+  5.32122%, 100% {transform:translateX(403.2px)}
+}
+@keyframes mask14 {0% {opacity:1} 5.32122%,100% {opacity:0}}
+@keyframes caret14 {
+  0% {opacity:0} 4.81672% {opacity:1} 5.32122%,100% {opacity:0}
+}
+@keyframes type15 {
+  0%, 5.32122% {transform:translateX(0)}
+  5.77768%, 100% {transform:translateX(364.8px)}
+}
+@keyframes mask15 {0% {opacity:1} 5.77768%,100% {opacity:0}}
+@keyframes caret15 {
+  0% {opacity:0} 5.32122% {opacity:1} 5.77768%,100% {opacity:0}
+}
+@keyframes type16 {
+  0%, 5.77768% {transform:translateX(0)}
+  6.11401%, 100% {transform:translateX(268.8px)}
+}
+@keyframes mask16 {0% {opacity:1} 6.11401%,100% {opacity:0}}
+@keyframes caret16 {
+  0% {opacity:0} 5.77768% {opacity:1} 6.11401%,100% {opacity:0}
+}
+@keyframes type17 {
+  0%, 6.11401% {transform:translateX(0)}
+  6.17407%, 100% {transform:translateX(48px)}
+}
+@keyframes mask17 {0% {opacity:1} 6.17407%,100% {opacity:0}}
+@keyframes caret17 {
+  0% {opacity:0} 6.11401% {opacity:1} 6.17407%,100% {opacity:0}
+}
+@keyframes type18 {
+  0%, 6.17407% {transform:translateX(0)}
+  6.54645%, 100% {transform:translateX(297.6px)}
+}
+@keyframes mask18 {0% {opacity:1} 6.54645%,100% {opacity:0}}
+@keyframes caret18 {
+  0% {opacity:0} 6.17407% {opacity:1} 6.54645%,100% {opacity:0}
+}
+@keyframes type19 {
+  0%, 6.54645% {transform:translateX(0)}
+  6.88278%, 100% {transform:translateX(268.8px)}
+}
+@keyframes mask19 {0% {opacity:1} 6.88278%,100% {opacity:0}}
+@keyframes caret19 {
+  0% {opacity:0} 6.54645% {opacity:1} 6.88278%,100% {opacity:0}
+}
+@keyframes type20 {
+  0%, 6.88278% {transform:translateX(0)}
+  7.13504%, 100% {transform:translateX(201.6px)}
+}
+@keyframes mask20 {0% {opacity:1} 7.13504%,100% {opacity:0}}
+@keyframes caret20 {
+  0% {opacity:0} 6.88278% {opacity:1} 7.13504%,100% {opacity:0}
+}
+@keyframes type21 {
+  0%, 7.13504% {transform:translateX(0)}
+  7.21912%, 100% {transform:translateX(67.2px)}
+}
+@keyframes mask21 {0% {opacity:1} 7.21912%,100% {opacity:0}}
+@keyframes caret21 {
+  0% {opacity:0} 7.13504% {opacity:1} 7.21912%,100% {opacity:0}
+}
+@keyframes type22 {
+  0%, 7.21912% {transform:translateX(0)}
+  7.67558%, 100% {transform:translateX(364.8px)}
+}
+@keyframes mask22 {0% {opacity:1} 7.67558%,100% {opacity:0}}
+@keyframes caret22 {
+  0% {opacity:0} 7.21912% {opacity:1} 7.67558%,100% {opacity:0}
+}
+@keyframes type23 {
+  0%, 7.67558% {transform:translateX(0)}
+  8.10801%, 100% {transform:translateX(345.6px)}
+}
+@keyframes mask23 {0% {opacity:1} 8.10801%,100% {opacity:0}}
+@keyframes caret23 {
+  0% {opacity:0} 7.67558% {opacity:1} 8.10801%,100% {opacity:0}
+}
+</style>
+<clipPath id="window"><rect width="450" height="670" rx="11"/></clipPath>
+<g clip-path="url(#window)">
+<rect width="450" height="670" fill="#282829"/>
+<rect width="450" height="39" fill="#1e1e1f"/>
+<text x="225" y="25" text-anchor="middle" style="font:bold 14px monospace">prayush\~\codes\readme.md</text>
+<g transform="translate(372 19)">
+<g fill="#363638"><circle r="10"/><circle cx="28" r="10"/><circle cx="56" r="10"/></g>
+<path stroke="#c6c4c1" fill="none" d="M-4 1h8M25 -3h6v6h-6zM53 -3l6 6m0 -6l-6 6"/>
+</g>
+<text x="18" y="72"><tspan fill="#a8cd80" font-weight="bold">prayush@linux</tspan>:<tspan fill="#a6bdda">~/codes</tspan>$</text>
+<g class="output">
+<g class="selection" fill="#62546b"><rect x="238.8" y="56" width="124.8" height="22"/>
+<rect x="18" y="88" width="96" height="22"/>
+<rect x="18" y="110" width="393.6" height="22"/>
+<rect x="18" y="132" width="364.8" height="22"/>
+<rect x="18" y="154" width="326.4" height="22"/>
+<rect x="18" y="176" width="316.8" height="22"/>
+<rect x="18" y="211" width="57.6" height="22"/>
+<rect x="18" y="233" width="384" height="22"/>
+<rect x="18" y="255" width="307.2" height="22"/>
+<rect x="18" y="277" width="384" height="22"/>
+<rect x="18" y="299" width="364.8" height="22"/>
+<rect x="18" y="321" width="201.6" height="22"/>
+<rect x="18" y="356" width="124.8" height="22"/>
+<rect x="18" y="378" width="403.2" height="22"/>
+<rect x="18" y="400" width="403.2" height="22"/>
+<rect x="18" y="422" width="364.8" height="22"/>
+<rect x="18" y="444" width="268.8" height="22"/>
+<rect x="18" y="479" width="48" height="22"/>
+<rect x="18" y="501" width="297.6" height="22"/>
+<rect x="18" y="523" width="268.8" height="22"/>
+<rect x="18" y="545" width="201.6" height="22"/>
+<rect x="18" y="580" width="67.2" height="22"/>
+<rect x="18" y="602" width="364.8" height="22"/>
+<rect x="18" y="624" width="345.6" height="22"/></g>
+<text id="l0" class="body" x="238.8" y="72" textLength="124.8" lengthAdjust="spacingAndGlyphs">cat readme.md</text>
+<text id="l1" class="label" x="18" y="104" textLength="96" lengthAdjust="spacingAndGlyphs">Background</text>
+<text id="l2" class="body" x="18" y="126" textLength="393.6" lengthAdjust="spacingAndGlyphs">I’m a BSc CSIT student from Nepal with an</text>
+<text id="l3" class="body" x="18" y="148" textLength="364.8" lengthAdjust="spacingAndGlyphs">interest in full-stack development and</text>
+<text id="l4" class="body" x="18" y="170" textLength="326.4" lengthAdjust="spacingAndGlyphs">game development. I enjoy building</text>
+<text id="l5" class="body" x="18" y="192" textLength="316.8" lengthAdjust="spacingAndGlyphs">practical tools for everyday use.</text>
+<text id="l6" class="label" x="18" y="227" textLength="57.6" lengthAdjust="spacingAndGlyphs">Design</text>
+<text id="l7" class="body" x="18" y="249" textLength="384" lengthAdjust="spacingAndGlyphs">I love playing with overlays in Figma. I</text>
+<text id="l8" class="body" x="18" y="271" textLength="307.2" lengthAdjust="spacingAndGlyphs">layer gradients over artwork and</text>
+<text id="l9" class="body" x="18" y="293" textLength="384" lengthAdjust="spacingAndGlyphs">experiment with colour and opacity until</text>
+<text id="l10" class="body" x="18" y="315" textLength="364.8" lengthAdjust="spacingAndGlyphs">the text stands out without losing the</text>
+<text id="l11" class="body" x="18" y="337" textLength="201.6" lengthAdjust="spacingAndGlyphs">details in the image.</text>
+<text id="l12" class="label" x="18" y="372" textLength="124.8" lengthAdjust="spacingAndGlyphs">Web &amp; desktop</text>
+<text id="l13" class="body" x="18" y="394" textLength="403.2" lengthAdjust="spacingAndGlyphs">I build web apps with React and TypeScript</text>
+<text id="l14" class="body" x="18" y="416" textLength="403.2" lengthAdjust="spacingAndGlyphs">and desktop apps with Electron and SQLite.</text>
+<text id="l15" class="body" x="18" y="438" textLength="364.8" lengthAdjust="spacingAndGlyphs">I’m also exploring backend development</text>
+<text id="l16" class="body" x="18" y="460" textLength="268.8" lengthAdjust="spacingAndGlyphs">with Node.js and PostgreSQL.</text>
+<text id="l17" class="label" x="18" y="495" textLength="48" lengthAdjust="spacingAndGlyphs">Games</text>
+<text id="l18" class="body" x="18" y="517" textLength="297.6" lengthAdjust="spacingAndGlyphs">I’m learning Godot and GDScript</text>
+<text id="l19" class="body" x="18" y="539" textLength="268.8" lengthAdjust="spacingAndGlyphs">and working with a team on a</text>
+<text id="l20" class="body" x="18" y="561" textLength="201.6" lengthAdjust="spacingAndGlyphs">story-driven 2D game.</text>
+<text id="l21" class="label" x="18" y="596" textLength="67.2" lengthAdjust="spacingAndGlyphs">Up next</text>
+<text id="l22" class="body" x="18" y="618" textLength="364.8" lengthAdjust="spacingAndGlyphs">I want to build mobile apps with React</text>
+<text id="l23" class="body" x="18" y="640" textLength="345.6" lengthAdjust="spacingAndGlyphs">Native and games with Godot and C++.</text>
+<g class="covers"><g style="animation:type0 var(--cycle) steps(13,end) infinite">
+<rect x="238.8" y="56" width="135.8" height="22" fill="#282829" style="animation:mask0 var(--cycle) step-end infinite"/>
+<rect x="238.8" y="57" width="9" height="20" fill="#f4f3ef" style="animation:caret0 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type1 var(--cycle) steps(10,end) infinite">
+<rect x="18" y="88" width="107" height="22" fill="#282829" style="animation:mask1 var(--cycle) step-end infinite"/>
+<rect x="18" y="89" width="9" height="20" fill="#f4f3ef" style="animation:caret1 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type2 var(--cycle) steps(41,end) infinite">
+<rect x="18" y="110" width="404.6" height="22" fill="#282829" style="animation:mask2 var(--cycle) step-end infinite"/>
+<rect x="18" y="111" width="9" height="20" fill="#f4f3ef" style="animation:caret2 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type3 var(--cycle) steps(38,end) infinite">
+<rect x="18" y="132" width="375.8" height="22" fill="#282829" style="animation:mask3 var(--cycle) step-end infinite"/>
+<rect x="18" y="133" width="9" height="20" fill="#f4f3ef" style="animation:caret3 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type4 var(--cycle) steps(34,end) infinite">
+<rect x="18" y="154" width="337.4" height="22" fill="#282829" style="animation:mask4 var(--cycle) step-end infinite"/>
+<rect x="18" y="155" width="9" height="20" fill="#f4f3ef" style="animation:caret4 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type5 var(--cycle) steps(33,end) infinite">
+<rect x="18" y="176" width="327.8" height="22" fill="#282829" style="animation:mask5 var(--cycle) step-end infinite"/>
+<rect x="18" y="177" width="9" height="20" fill="#f4f3ef" style="animation:caret5 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type6 var(--cycle) steps(6,end) infinite">
+<rect x="18" y="211" width="68.6" height="22" fill="#282829" style="animation:mask6 var(--cycle) step-end infinite"/>
+<rect x="18" y="212" width="9" height="20" fill="#f4f3ef" style="animation:caret6 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type7 var(--cycle) steps(40,end) infinite">
+<rect x="18" y="233" width="395" height="22" fill="#282829" style="animation:mask7 var(--cycle) step-end infinite"/>
+<rect x="18" y="234" width="9" height="20" fill="#f4f3ef" style="animation:caret7 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type8 var(--cycle) steps(32,end) infinite">
+<rect x="18" y="255" width="318.2" height="22" fill="#282829" style="animation:mask8 var(--cycle) step-end infinite"/>
+<rect x="18" y="256" width="9" height="20" fill="#f4f3ef" style="animation:caret8 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type9 var(--cycle) steps(40,end) infinite">
+<rect x="18" y="277" width="395" height="22" fill="#282829" style="animation:mask9 var(--cycle) step-end infinite"/>
+<rect x="18" y="278" width="9" height="20" fill="#f4f3ef" style="animation:caret9 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type10 var(--cycle) steps(38,end) infinite">
+<rect x="18" y="299" width="375.8" height="22" fill="#282829" style="animation:mask10 var(--cycle) step-end infinite"/>
+<rect x="18" y="300" width="9" height="20" fill="#f4f3ef" style="animation:caret10 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type11 var(--cycle) steps(21,end) infinite">
+<rect x="18" y="321" width="212.6" height="22" fill="#282829" style="animation:mask11 var(--cycle) step-end infinite"/>
+<rect x="18" y="322" width="9" height="20" fill="#f4f3ef" style="animation:caret11 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type12 var(--cycle) steps(13,end) infinite">
+<rect x="18" y="356" width="135.8" height="22" fill="#282829" style="animation:mask12 var(--cycle) step-end infinite"/>
+<rect x="18" y="357" width="9" height="20" fill="#f4f3ef" style="animation:caret12 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type13 var(--cycle) steps(42,end) infinite">
+<rect x="18" y="378" width="414.2" height="22" fill="#282829" style="animation:mask13 var(--cycle) step-end infinite"/>
+<rect x="18" y="379" width="9" height="20" fill="#f4f3ef" style="animation:caret13 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type14 var(--cycle) steps(42,end) infinite">
+<rect x="18" y="400" width="414.2" height="22" fill="#282829" style="animation:mask14 var(--cycle) step-end infinite"/>
+<rect x="18" y="401" width="9" height="20" fill="#f4f3ef" style="animation:caret14 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type15 var(--cycle) steps(38,end) infinite">
+<rect x="18" y="422" width="375.8" height="22" fill="#282829" style="animation:mask15 var(--cycle) step-end infinite"/>
+<rect x="18" y="423" width="9" height="20" fill="#f4f3ef" style="animation:caret15 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type16 var(--cycle) steps(28,end) infinite">
+<rect x="18" y="444" width="279.8" height="22" fill="#282829" style="animation:mask16 var(--cycle) step-end infinite"/>
+<rect x="18" y="445" width="9" height="20" fill="#f4f3ef" style="animation:caret16 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type17 var(--cycle) steps(5,end) infinite">
+<rect x="18" y="479" width="59" height="22" fill="#282829" style="animation:mask17 var(--cycle) step-end infinite"/>
+<rect x="18" y="480" width="9" height="20" fill="#f4f3ef" style="animation:caret17 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type18 var(--cycle) steps(31,end) infinite">
+<rect x="18" y="501" width="308.6" height="22" fill="#282829" style="animation:mask18 var(--cycle) step-end infinite"/>
+<rect x="18" y="502" width="9" height="20" fill="#f4f3ef" style="animation:caret18 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type19 var(--cycle) steps(28,end) infinite">
+<rect x="18" y="523" width="279.8" height="22" fill="#282829" style="animation:mask19 var(--cycle) step-end infinite"/>
+<rect x="18" y="524" width="9" height="20" fill="#f4f3ef" style="animation:caret19 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type20 var(--cycle) steps(21,end) infinite">
+<rect x="18" y="545" width="212.6" height="22" fill="#282829" style="animation:mask20 var(--cycle) step-end infinite"/>
+<rect x="18" y="546" width="9" height="20" fill="#f4f3ef" style="animation:caret20 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type21 var(--cycle) steps(7,end) infinite">
+<rect x="18" y="580" width="78.2" height="22" fill="#282829" style="animation:mask21 var(--cycle) step-end infinite"/>
+<rect x="18" y="581" width="9" height="20" fill="#f4f3ef" style="animation:caret21 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type22 var(--cycle) steps(38,end) infinite">
+<rect x="18" y="602" width="375.8" height="22" fill="#282829" style="animation:mask22 var(--cycle) step-end infinite"/>
+<rect x="18" y="603" width="9" height="20" fill="#f4f3ef" style="animation:caret22 var(--cycle) step-end infinite"/>
+</g>
+<g style="animation:type23 var(--cycle) steps(36,end) infinite">
+<rect x="18" y="624" width="356.6" height="22" fill="#282829" style="animation:mask23 var(--cycle) step-end infinite"/>
+<rect x="18" y="625" width="9" height="20" fill="#f4f3ef" style="animation:caret23 var(--cycle) step-end infinite"/>
+</g></g>
+<g class="cursor"><rect x="363.6" y="625" width="9" height="20" fill="#f4f3ef"/></g>
+</g>
+</g>
+</svg>
