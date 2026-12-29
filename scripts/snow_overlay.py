@@ -7,8 +7,8 @@ from xml.etree import ElementTree
 START = "<!-- christmas-snow:start -->"
 END = "<!-- christmas-snow:end -->"
 SNOW_ASSETS = {
-    "header-wave.svg", "profile-card.svg", "contrib-grid.svg", "skills.svg",
-    "repo-nonotion.svg", "repo-inventory-manager.svg", "repo-chulo.svg",
+    "profile-card.svg", "contrib-grid.svg",
+    "repo-nonotion.svg", "repo-inventory-manager.svg",
 }
 
 

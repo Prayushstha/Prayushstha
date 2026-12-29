@@ -44,4 +44,9 @@ Up next: I want to build mobile apps with React Native and games with Godot and 
 
 [GitHub&nbsp;·&nbsp;@Prayushstha&nbsp;↗](https://github.com/Prayushstha) &nbsp; &nbsp; [LinkedIn&nbsp;·&nbsp;Prayush&nbsp;Shrestha&nbsp;↗](https://www.linkedin.com/in/prayushstha/)
 
-<img src="./assets/signature.svg" alt="[P.S] framed by eighteen blooming ASCII violets" width="100%" />
+<img src="./assets/flowers.svg" alt="[P.S] framed by eighteen blooming ASCII violets" width="100%" />
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/signature-static.svg" />
+  <img src="./assets/signature.svg" alt="ASCII art of a figure holding a parasol above rippling water as leaves drift behind her" width="100%" />
+</picture>

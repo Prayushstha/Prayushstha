@@ -1,523 +1,305 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="126" viewBox="0 0 900 126">
-<title>Eighteen ASCII violets growing, blooming and falling around [P.S]</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365.62" viewBox="0 0 2016 819">
+<title>Leaves drifting behind Violet and her parasol in ASCII</title>
+
 <style>
-  text {font: bold 9px monospace; text-anchor:middle; white-space:pre}
   svg {color:#cccbc7}
-  text {fill:currentColor}
-  .stem {opacity:.58; font-size:13px; text-anchor:start}
-  .leaf,.mid {opacity:.82}
-  .vein,.base {opacity:.58}
-  .heart text {font-size:12px}
-  .signature {font: bold 21px monospace; letter-spacing:2px}
+  .scenery {color:#b5b6b8;opacity:.68}
+  .scenery {--sky:currentColor;--gold:currentColor;--rose:currentColor}
+  text {fill:currentColor;font:bold 10px 'Liberation Mono','DejaVu Sans Mono',monospace;white-space:pre}
+  .petal text {stroke:currentColor;stroke-width:.8}
+  .wave {fill:#a2a8ad}
+  .sky {fill:var(--sky,#b6c5cd)}
+  .gold {fill:var(--gold,#d2c6b7)}
+  .rose {fill:var(--rose,#c6acad)}
+  .flight {color:#d5bcb7}
   @media (prefers-color-scheme:light) {
     svg {color:#353239}
+    .scenery {color:#45474a}
+    .wave {fill:#53575a}
+    .sky {fill:var(--sky,#475560)}
+    .gold {fill:var(--gold,#635549)}
+    .rose {fill:var(--rose,#644e58)}
+    .flight {color:#826063}
   }
-  .a {--open:-38deg; --bud:25deg}
-  .b {--open:37deg; --bud:39deg}
-  .c {--open:-107deg; --bud:17deg}
-  .d {--open:106deg; --bud:50deg}
-  .e {--open:180deg; --bud:33deg}
-  .petal {transform:rotate(var(--open)) scale(1)}
-  /* Match the terminal's 18.5s cycle. Arrive at 3s and wilt at 17.5s. */
-  svg {--cycle:18.5s; --down:1}
-  .right {--down:-1}
-  .bloom {--drift:-20px; --spin:82deg; --fall:210px}
-  .lower {--drift:26px; --spin:120deg; --fall:165px}
-  .twig {fill:none; stroke:currentColor; stroke-width:1; stroke-opacity:.61}
-  /* Draw from the fixed roots. Each shoot opens only after its node forms. */
   @media (prefers-reduced-motion:no-preference) {
-    .trunk {stroke-dasharray:1; animation:draw var(--cycle) linear infinite}
-    .shoot {animation:var(--stage) var(--cycle) ease-out infinite}
-    .stem-group {animation:sag var(--cycle) ease-in infinite}
-    .bloom {animation:fall var(--cycle) ease-in infinite}
-    .petal {animation:unfold var(--cycle) ease-in-out infinite}
-    .heart {animation:reveal var(--cycle) ease-in-out infinite}
+    .wave {animation:swell var(--speed) ease-in-out var(--delay) infinite alternate}
+    .flight {animation:east var(--duration) linear var(--phase) infinite}
+    .drift {animation:breeze var(--speed) ease-in-out var(--delay) infinite alternate}
+    .petal {animation:turn 3.6s ease-in-out var(--delay) infinite alternate}
   }
-  /* Alternate blooms close partway, then reopen. Stems stay rooted. */
-  @media (prefers-reduced-motion:no-preference) {
-    .petal .fold {animation:petal-rest var(--cycle) ease-in-out infinite}
-    .lower .petal .fold {animation-name:petal-answer}
-    .blade {animation:leaf-open var(--cycle) ease-in-out infinite}
-    .signature {animation:ink var(--cycle) ease-in-out infinite}
+  @keyframes swell {
+    from {transform:translateX(-7px);opacity:.78}
+    to {transform:translateX(7px);opacity:1}
   }
-  @keyframes petal-rest {
-    0%,16.21622%,38%,66%,94%,100% {transform:scale(1)}
-    24%,52%,80% {transform:scale(.73,.81)}
+  @keyframes east {
+    from {transform:translateX(var(--start))}
+    to {transform:translateX(var(--end))}
   }
-  @keyframes petal-answer {
-    0%,19%,47%,75%,94%,100% {transform:scale(1)}
-    33%,61%,85% {transform:scale(.76,.82)}
+  @keyframes breeze {
+    0% {transform:translateY(-32px)}
+    33% {transform:translateY(14px)}
+    64% {transform:translateY(-14px)}
+    100% {transform:translateY(53px)}
   }
-  @keyframes leaf-open {
-    0%,16.21622%,42%,72%,94%,100% {transform:scale(1);opacity:1}
-    26%,57%,84% {transform:scale(.94,.64);opacity:.76}
-  }
-  @keyframes ink {
-    0%,16.21622%,49%,94%,100% {opacity:1}
-    29%,72% {opacity:.74}
-  }
-  @keyframes draw {
-    0% {stroke-dashoffset:1}
-    10.5%,100% {stroke-dashoffset:0}
-  }
-  @keyframes sprout0 {0%,0.15% {transform:scale(0)} 5.4%,100% {transform:scale(1)}}
-  @keyframes sprout1 {0%,1.5% {transform:scale(0)} 6.75%,100% {transform:scale(1)}}
-  @keyframes sprout2 {0%,2.85% {transform:scale(0)} 8.1%,100% {transform:scale(1)}}
-  @keyframes sprout3 {0%,4.2% {transform:scale(0)} 9.45%,100% {transform:scale(1)}}
-  @keyframes sprout4 {0%,5.55% {transform:scale(0)} 10.8%,100% {transform:scale(1)}}
-  @keyframes sprout5 {0%,6.9% {transform:scale(0)} 12.15%,100% {transform:scale(1)}}
-  @keyframes sprout6 {0%,8.25% {transform:scale(0)} 13.5%,100% {transform:scale(1)}}
-  @keyframes sprout7 {0%,9.6% {transform:scale(0)} 14.85%,100% {transform:scale(1)}}
-  @keyframes sprout8 {0%,10.95% {transform:scale(0)} 16.2%,100% {transform:scale(1)}}
-  @keyframes unfold {
-    0%,10.5% {transform:rotate(var(--bud)) scale(.34,.68)}
-    16.2162%,94.5946% {transform:rotate(var(--open)) scale(1)}
-    96.2%,100% {transform:rotate(var(--bud)) scale(.48,.85)}
-  }
-  @keyframes reveal {
-    0%,12%,96%,100% {opacity:0}
-    16.2162%,94.5946% {opacity:1}
-  }
-  @keyframes fall {
-    0%,94.5946% {transform:none;opacity:1}
-    95.95% {transform:translateY(calc(12px * var(--down))) rotate(calc(45deg * var(--down)));opacity:.88}
-    98.95%,100% {transform:translate(var(--drift),calc(var(--fall) * var(--down))) rotate(calc(var(--spin) * var(--down)));opacity:0}
-  }
-  @keyframes sag {
-    0%,94.5946% {transform:none;opacity:1}
-    96.2% {transform:rotate(calc(1.6deg * var(--down)));opacity:.78}
-    99.2%,100% {transform:rotate(calc(15deg * var(--down)));opacity:0}
+  @keyframes turn {
+    from {transform:rotate(-44deg) scaleX(.55)}
+    to {transform:rotate(62deg) scaleX(1)}
   }
 </style>
+
 <defs>
-  <g id="petal" transform="scale(.76 1)">
-    <text class="tip" y="-39">.::.</text>
-    <text class="tip" y="-33">.+*++*+.</text>
-    <text class="tip" y="-27">(%#*+*#%)</text>
-    <text class="mid" y="-21">*#%@@%#*</text>
-    <text class="mid" y="-15">+X%@%X+</text>
-    <text class="base" y="-9">*#@#*</text>
-    <text class="base" y="-3">\W/</text>
-  </g>
-  <g id="leaf">
-    <text class="leaf" x="34" y="-7">.::-.</text>
-    <text class="leaf" x="39" y="-2">.:+*##**+:-.</text>
-    <text class="vein" x="38" y="3">--=+++#####**+.</text>
-    <text class="leaf" x="32" y="8">*##**+:</text>
-    <text class="vein" x="32" y="13">':-'</text>
-  </g>
+
+    <g id="figure" transform="scale(3.1015384615384614 3.0889830508474576)" fill="currentColor"
+       stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+      <path d="M293 0H449L451 31 433 38 402 28 370 22 337 16 301 4
+               288 25 290 31 275 50 262 75 270 68 289 79 304 74
+               296 63 299 57 294 48 300 44 292 38
+               Q296 10 325 14 Q355 15 353 48 L365 52 363 64
+               355 61 361 75 374 78 377 95 387 108
+               Q427 80 423 118 Q458 83 505 99 L487 122
+               Q561 102 532 171 L550 170 Q557 176 544 201 L532 236
+               H204 Q193 204 235 188 Q239 170 270 166 L275 156
+               271 124 265 121 275 105 260 103 259 97 236 84
+               Q242 64 261 47 Q255 37 268 21 L274 23 267 40
+               276 19 284 10 288 10Z"/>
+      <path d="M334 115L340 109 344 114 359 114 369 124 361 131
+               362 118 353 115 334 130 327 142 313 136 331 134Z"
+            fill="var(--gap)" stroke="none"/>
+    </g>
+  <mask id="behind">
+    <rect width="100%" height="100%" fill="white"/>
+    <use href="#figure" style="color:black;--gap:white"/>
+  </mask>
+  <mask id="front">
+    <use href="#figure" style="color:white;--gap:black"/>
+  </mask>
 </defs>
-<text class="signature" x="451" y="70">[P.S]</text>
-<g class="left" transform="translate(0 63)">
-<g class="stem-group">
-  <path class="twig trunk" pathLength="1" d="M0 0 Q52 -6 104 0 Q158 7 210 0 Q258 -9 304 4 Q352 11 400 -21"/>
-  <g transform="translate(5 -1)"><g class="shoot" style="--stage:sprout1"><path class="twig" d="M0 0 Q24 -4 34 -34"/>
-  <g transform="translate(34 -34) scale(0.39)">
-    <g class="bloom upper">
-      <g transform="rotate(15)"><g class="shoot" style="--stage:sprout5">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-</g></g>
-  <g transform="translate(140 3)"><g class="shoot" style="--stage:sprout3"><path class="twig" d="M0 0 Q17 -30 37 -44"/>
-  <g transform="translate(37 -44) scale(0.41)">
-    <g class="bloom upper">
-      <g transform="rotate(-9)"><g class="shoot" style="--stage:sprout6">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-</g></g>
-  <g transform="translate(205 1)"><g class="shoot" style="--stage:sprout4"><path class="twig" d="M0 0 Q13 -30 44 -43"/>
-  <g transform="translate(44 -43) scale(0.37)">
-    <g class="bloom upper">
-      <g transform="rotate(11)"><g class="shoot" style="--stage:sprout7">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-</g></g>
-  <g transform="translate(66 -3)"><g class="shoot" style="--stage:sprout2"><path class="twig" d="M0 0 Q27 -2 49 -33"/>
-  <g transform="translate(49 -33) scale(0.43)">
-    <g class="bloom upper">
-      <g transform="rotate(12)"><g class="shoot" style="--stage:sprout6">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(19 -7) rotate(-98) scale(0.33)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-  <g transform="translate(132 3)"><g class="shoot" style="--stage:sprout3"><path class="twig" d="M0 0 Q8 24 48 35"/>
-  <g transform="translate(48 35) scale(0.44)">
-    <g class="bloom lower">
-      <g transform="rotate(34)"><g class="shoot" style="--stage:sprout6">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(23 24) rotate(99) scale(0.32)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-  <g transform="translate(221 -2)"><g class="shoot" style="--stage:sprout5"><path class="twig" d="M0 0 Q21 29 60 35"/>
-  <g transform="translate(60 35) scale(0.45)">
-    <g class="bloom lower">
-      <g transform="rotate(38)"><g class="shoot" style="--stage:sprout7">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(32 25) rotate(149) scale(0.4)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-  <g transform="translate(258 -3)"><g class="shoot" style="--stage:sprout5"><path class="twig" d="M0 0 Q23 -4 55 -31"/>
-  <g transform="translate(55 -31) scale(0.5)">
-    <g class="bloom upper">
-      <g transform="rotate(5)"><g class="shoot" style="--stage:sprout7">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(22 -9) rotate(-100) scale(0.46)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-  <g transform="translate(304 4)"><g class="shoot" style="--stage:sprout6"><path class="twig" d="M0 0 Q34 27 64 22"/>
-  <g transform="translate(64 22) scale(0.612)">
-    <g class="bloom lower">
-      <g transform="rotate(45)"><g class="shoot" style="--stage:sprout8">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(37 19) rotate(119) scale(0.36)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-    <g transform="translate(3 0) rotate(-38) scale(0.37)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(11 -1) rotate(-75) scale(0.29)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(34 -3) rotate(14) scale(0.34)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(63 -3) rotate(112) scale(0.42)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(98 0) rotate(41) scale(0.32)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(127 2) rotate(-29) scale(0.33)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(160 3) rotate(-119) scale(0.32)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(193 2) rotate(81) scale(0.36)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(219 -1) rotate(-71) scale(0.32)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(255 -4) rotate(57) scale(0.4)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(319 5) rotate(30) scale(0.33)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(11 -1) rotate(67) scale(0.33)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(22 -2) rotate(42) scale(0.44)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(49 -3) rotate(70) scale(0.33)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(63 -3) rotate(-43) scale(0.35)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(79 -2) rotate(54) scale(0.47)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(107 0) rotate(123) scale(0.42)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(114 1) rotate(-40) scale(0.4)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(137 3) rotate(-78) scale(0.36)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(151 3) rotate(30) scale(0.36)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(166 3) rotate(-60) scale(0.47)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(178 2) rotate(90) scale(0.33)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(187 2) rotate(34) scale(0.38)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(202 1) rotate(-72) scale(0.35)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(230 -2) rotate(-48) scale(0.4)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(248 -4) rotate(-78) scale(0.46)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(269 -3) rotate(46) scale(0.38)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(296 3) rotate(39) scale(0.43)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(311 6) rotate(111) scale(0.4)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(321 4) rotate(-62) scale(0.42)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(337 3) rotate(-44) scale(0.45)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(353 0) rotate(-86) scale(0.37)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(365 -4) rotate(48) scale(0.34)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
-  <g transform="translate(34 -3) rotate(9) scale(0.71)">
-    <g class="shoot" style="--stage:sprout1">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(118 2) rotate(87) scale(0.69)">
-    <g class="shoot" style="--stage:sprout3">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(184 2) rotate(9) scale(0.73)">
-    <g class="shoot" style="--stage:sprout4">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(213 1) rotate(122) scale(0.57)">
-    <g class="shoot" style="--stage:sprout5">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(303 4) rotate(-5) scale(0.45)">
-    <g class="shoot" style="--stage:sprout6">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(400 -21) scale(0.68)">
-    <g class="bloom upper">
-      <g transform="rotate(8)"><g class="shoot" style="--stage:sprout8">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-</g></g>
-<g class="right" transform="translate(900 63) rotate(180)">
-<g class="stem-group">
-  <path class="twig trunk" pathLength="1" d="M0 0 Q52 -6 104 0 Q158 7 210 0 Q258 -9 304 4 Q352 11 400 -21"/>
-  <g transform="translate(23 -2)"><g class="shoot" style="--stage:sprout1"><path class="twig" d="M0 0 Q11 28 36 39"/>
-  <g transform="translate(36 39) scale(0.38)">
-    <g class="bloom lower">
-      <g transform="rotate(24)"><g class="shoot" style="--stage:sprout5">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-</g></g>
-  <g transform="translate(92 -1)"><g class="shoot" style="--stage:sprout2"><path class="twig" d="M0 0 Q8 27 23 42"/>
-  <g transform="translate(23 42) scale(0.38)">
-    <g class="bloom lower">
-      <g transform="rotate(8)"><g class="shoot" style="--stage:sprout6">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-</g></g>
-  <g transform="translate(184 2)"><g class="shoot" style="--stage:sprout4"><path class="twig" d="M0 0 Q13 29 45 41"/>
-  <g transform="translate(45 41) scale(0.39)">
-    <g class="bloom lower">
-      <g transform="rotate(28)"><g class="shoot" style="--stage:sprout7">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-</g></g>
-  <g transform="translate(66 -3)"><g class="shoot" style="--stage:sprout2"><path class="twig" d="M0 0 Q27 -2 49 -33"/>
-  <g transform="translate(49 -33) scale(0.43)">
-    <g class="bloom upper">
-      <g transform="rotate(12)"><g class="shoot" style="--stage:sprout6">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(19 -7) rotate(-98) scale(0.33)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-  <g transform="translate(132 3)"><g class="shoot" style="--stage:sprout3"><path class="twig" d="M0 0 Q8 24 48 35"/>
-  <g transform="translate(48 35) scale(0.44)">
-    <g class="bloom lower">
-      <g transform="rotate(34)"><g class="shoot" style="--stage:sprout6">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(23 24) rotate(99) scale(0.32)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-  <g transform="translate(221 -2)"><g class="shoot" style="--stage:sprout5"><path class="twig" d="M0 0 Q21 29 60 35"/>
-  <g transform="translate(60 35) scale(0.45)">
-    <g class="bloom lower">
-      <g transform="rotate(38)"><g class="shoot" style="--stage:sprout7">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(32 25) rotate(149) scale(0.4)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-  <g transform="translate(258 -3)"><g class="shoot" style="--stage:sprout5"><path class="twig" d="M0 0 Q23 -4 55 -31"/>
-  <g transform="translate(55 -31) scale(0.5)">
-    <g class="bloom upper">
-      <g transform="rotate(5)"><g class="shoot" style="--stage:sprout7">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(22 -9) rotate(-100) scale(0.46)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-  <g transform="translate(304 4)"><g class="shoot" style="--stage:sprout6"><path class="twig" d="M0 0 Q34 27 64 22"/>
-  <g transform="translate(64 22) scale(0.612)">
-    <g class="bloom lower">
-      <g transform="rotate(45)"><g class="shoot" style="--stage:sprout8">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-    <g transform="translate(37 19) rotate(119) scale(0.36)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-</g></g>
-    <g transform="translate(3 0) rotate(-38) scale(0.37)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(11 -1) rotate(-75) scale(0.29)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(34 -3) rotate(14) scale(0.34)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(63 -3) rotate(112) scale(0.42)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(98 0) rotate(41) scale(0.32)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(127 2) rotate(-29) scale(0.33)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(160 3) rotate(-119) scale(0.32)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(193 2) rotate(81) scale(0.36)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(219 -1) rotate(-71) scale(0.32)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(255 -4) rotate(57) scale(0.4)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(319 5) rotate(30) scale(0.33)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(11 -1) rotate(67) scale(0.33)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(22 -2) rotate(42) scale(0.44)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(49 -3) rotate(70) scale(0.33)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(63 -3) rotate(-43) scale(0.35)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(79 -2) rotate(54) scale(0.47)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(107 0) rotate(123) scale(0.42)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(114 1) rotate(-40) scale(0.4)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(137 3) rotate(-78) scale(0.36)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(151 3) rotate(30) scale(0.36)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(166 3) rotate(-60) scale(0.47)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(178 2) rotate(90) scale(0.33)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(187 2) rotate(34) scale(0.38)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(202 1) rotate(-72) scale(0.35)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(230 -2) rotate(-48) scale(0.4)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(248 -4) rotate(-78) scale(0.46)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(269 -3) rotate(46) scale(0.38)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(296 3) rotate(39) scale(0.43)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(311 6) rotate(111) scale(0.4)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(321 4) rotate(-62) scale(0.42)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(337 3) rotate(-44) scale(0.45)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(353 0) rotate(-86) scale(0.37)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(365 -4) rotate(48) scale(0.34)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
-  <g transform="translate(34 -3) rotate(9) scale(0.71)">
-    <g class="shoot" style="--stage:sprout1">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(118 2) rotate(87) scale(0.69)">
-    <g class="shoot" style="--stage:sprout3">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(184 2) rotate(9) scale(0.73)">
-    <g class="shoot" style="--stage:sprout4">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(213 1) rotate(122) scale(0.57)">
-    <g class="shoot" style="--stage:sprout5">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(303 4) rotate(-5) scale(0.45)">
-    <g class="shoot" style="--stage:sprout6">
-      <path class="twig" d="M0 0Q25 -10 46 -36"/>
-    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
-    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
-    </g>
-  </g>
-  <g transform="translate(400 -21) scale(0.68)">
-    <g class="bloom upper">
-      <g transform="rotate(8)"><g class="shoot" style="--stage:sprout8">
-        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
-        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
-        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
-        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
-      </g></g>
-    </g>
-  </g>
-</g></g>
+<defs><g id="scene">
+<text y="9"><tspan class="sky">............................................................................................................................................ .....,,:;, </tspan>  <tspan class="sky">,-=xx</tspan>,.<tspan class="sky">*o+!=****o**++-=!!===+;. .,:: </tspan> <tspan class="sky">:::,,,,,,,,,,,,,,:::::::::;;::+</tspan>@@@@@%<tspan class="sky">x@@* .......,.........,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,......,,,,,,,,,,,,,,,,,,,,,....~</tspan></text>
+<text y="18"><tspan class="sky">.................................................................................................................................................,,:;, </tspan>  <tspan class="sky">:,..~**oo!,,;=!*!~+**!:=!!!!!!**+:.,,</tspan> <tspan class="sky">.::,,,,,,,,,,,,,,,,,::::::::::. ~</tspan>=o@@#<tspan class="sky">o#, ...,...........,,,,,,.,.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,,,,,.~</tspan></text>
+<text y="27"><tspan class="sky">...............................................................................................................................................,,:,:, </tspan>  <tspan class="sky">::,..  .,,.     ..  .:~+*!!!!!!***o+: </tspan> <tspan class="sky">.,,..............,,.,,,,,,,:,:, ;:</tspan>x@@x%<tspan class="sky">.  ..............,,,,,..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:,,,,,,,::::::::::::,,,,,.~</tspan></text>
+<text y="36"><tspan class="sky">..............................................................................................................................................,,:.   </tspan>  <tspan class="sky">::,,....    .....   .  :****!!!!*=~ox*  ..,,.,,,,:,,,:,,,..........,,,,.-</tspan>@@@@%@<tspan class="sky">- ..,.,...........,,,,,.,.,.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::::::,:::::::,,:::::::::::::,-</tspan></text>
+<text y="45"><tspan class="sky">............................................................................................................................................,,,;, </tspan>... <tspan class="sky">,;,,....   .             .,;+!oo*o=~ox+</tspan> <tspan class="sky">-*****!*ooo+*xxoo!**!!=+-~;;,....;</tspan>@@@@@@@<tspan class="sky">. .,........,.,,,,.,,,,,.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::::::::::::::::::::::::::::::,-</tspan></text>
+<text y="54"><tspan class="sky">..........................................................................................................................................,,,,:, </tspan> ... <tspan class="sky"> :,...   -</tspan><tspan class="gold">@@</tspan>x*<tspan class="sky">=~,</tspan>+ox%*<tspan class="sky">-.     .::::;=ox:</tspan>.<tspan class="sky">x%%xxo~=ooo!oo*ox!+ooooooooo*=-;, .</tspan>%@@@%@<tspan class="sky">! ...........,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:,,:,,,,,,,,:::::::::::::::::::::::::::::::::::::::,-</tspan></text>
+<text y="63"><tspan class="sky">.......................................................................................................................................,,:::;;. </tspan>..... <tspan class="sky">.:... .</tspan>x%<tspan class="gold">#@@@@@@##@@%@@@</tspan>o<tspan class="sky">:       . ~=!=:.~+++*!*ooo+:,.:+*-=***!!=***ooo*!.</tspan> ++--@<tspan class="sky">@.....,,,,,,,.,,.,,.,,,,,,,,,,,,,,,,,,,,,:,,,,,:,,::,,,::,,,,::::::::::::::::::::::::::::::::::::::::::,-</tspan></text>
+<text y="72"><tspan class="sky">......................................................................................................................................,,:.  ,: </tspan>..,....<tspan class="sky">,::.  </tspan>@<tspan class="gold">@#%@@%@%@#!%@o*@@@@</tspan>#<tspan class="sky">;  .............. ;!=-,,.......:!*!!!!+!*!!!=*o</tspan>~ <tspan class="sky">=:</tspan>;o@@<tspan class="sky">~.......,,,,,,,,,,,,,,,,,,,,,,,,,,,,:,:::,:,,::,,::,:,:,::::::::::;:::::::::::::::::::::::::::::::::::,-</tspan></text>
+<text y="81"><tspan class="sky">.....................................................................................................................................,,:, </tspan>  <tspan class="sky">..</tspan>..,.... <tspan class="sky"> ,=</tspan><tspan class="gold">oo@@@xx%#%o%%#x=@x%!@@@@@</tspan>o<tspan class="sky"> ...........,..... ..........+o*****=!!!!!-**+,*~*</tspan>@@@<tspan class="sky">! ....,.,,,.,,,,,,,,,,,,,,,,,,,,,,,,,,,::,:,:::::::::,,,::::::::::::::::::::::::::::::::::::::::::::::,-</tspan></text>
+<text y="90"><tspan class="sky">....................................................................................................................................,,:: </tspan>  <tspan class="sky">,~.</tspan>. .. ..<tspan class="sky">.,.=</tspan><tspan class="gold">@@@!o%*o##x!*oo%@*#x!@@@@@</tspan><tspan class="sky">! ...........................-==**-+**!!!!-!*!~!*</tspan>!@@@<tspan class="sky">* ..,.,.,,,.,,,,,,,,,,,,,,,,,,,,,,:,,:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::,-</tspan></text>
+<text y="99"><tspan class="sky">....................................................................................................................................,:: </tspan>  .<tspan class="sky">-:</tspan>       <tspan class="sky">,;:;</tspan><tspan class="gold">%@@#,=x-%@##*!%=!%=!@o*o%@@@</tspan><tspan class="sky">: ..................,..,..,.....,..=o*o*o=!*o;;,,,~=,...,,,,,,,,,,,,,,,,,,,,,,,:,,,:::,,:::::::::::::::::::::::::::::;:;::::::::::::::::::::::::::::::::::,-</tspan></text>
+<text y="108"><tspan class="sky">...................................................................................................................................,,; </tspan>   <tspan class="sky">~+,</tspan> <tspan class="gold">. </tspan>   <tspan class="sky"> ;;:.</tspan>%<tspan class="gold">@x;;+#o###@%=!x*%#%=@x%*@@@</tspan>%<tspan class="sky">.....,..,...,,......,,,,,,........,=+-~~:+oo*: .    ....,,,,,,,,,,,,,,,,,,,,,,,,::::::::::::::::::::::::::::;::::;;;:;:;::;;;;::::::::::::::::::::::;::::,-</tspan></text>
+<text y="117"><tspan class="sky">...................................................................................................................................,:: </tspan>  <tspan class="sky">:=; </tspan><tspan class="gold">...</tspan>..<tspan class="sky"> ;;,..</tspan>o<tspan class="gold">@* !!%#%%!@@%!;+**~~+@@xo@@@</tspan><tspan class="sky">+.,.,....,,,,....,,,,,,.,,,.,,.,.,........;-:.,,,,,.,,,,,,,,,,,,,,,,,,,,,,:::,,:::::::::::::::::;;;;;;:;;;;;;:;;;;;;;;;;;;;;;;;:::::::::::::::::::::;;;:;:+</tspan></text>
+<text y="126"><tspan class="sky">...................................................................................................................................,:. </tspan>  <tspan class="sky">::</tspan>.<tspan class="gold">...</tspan>,, <tspan class="sky">:~:... </tspan>!<tspan class="gold">%o@!+*!#=-@@@*+:-oo  *# =@@%</tspan><tspan class="sky">,,,,,,,,,,,,,,,,,,..,,,,.,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,,,,,:,,:::,:::::::::::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;:::::::::::::::;;;;;;;;;:+</tspan></text>
+<text y="135"><tspan class="sky">..................................................................................................................................,,;.</tspan> <tspan class="gold">  ... </tspan> .. <tspan class="sky">,~:,,,.  :</tspan>+*.<tspan class="gold">*+*%@,;@@@@#%o+++=!,.!@x</tspan><tspan class="sky">;,:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.,,.,,,,,,,,,,,,,,,,,,,,,,,,,,,,::::::::::::::::;;;;;;;;;;;;~;~~~~~~~~~;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;::;;;:;;;;;;;;;:+</tspan></text>
+<text y="144"><tspan class="sky">..................................................................................................................................,:;; </tspan> <tspan class="gold">  .</tspan>. <tspan class="sky">   .;:,,,,..  :</tspan>o%<tspan class="gold">@o!x@% .x@@@@@%x!~++;.-</tspan>;<tspan class="sky">:~;:::,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:,:::,,::::::::::::;;;;;;;;;;;;;;;;~~~~~~~~~~~~~~~~~~~~~~;;;;;;;;;;;;;;;:::;;:;;;;;;;;;;;;;;:+</tspan></text>
+<text y="153"><tspan class="sky">.................................................................................................................................,,:;-; </tspan>      <tspan class="sky"> .~::,,....+</tspan>#@<tspan class="gold">@@@#!o@@*  ;%@@@#**:...</tspan>. .<tspan class="sky">.,,:;:,,,,,.,,,,.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::::::::::::::::;;;;;;~~~~~~~~~~~---~~~~~~~~~~~~~~~~~~~;~;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:+</tspan></text>
+<text y="162"><tspan class="sky">................................................................................................................................,,:;;. ...    .;::,,,,..,</tspan>@<tspan class="gold">@</tspan>@@<tspan class="gold">@@@=+@@@o   ;*%#xo*%o,::  ..</tspan><tspan class="rose">.</tspan><tspan class="sky">:;::,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::::,:::::::::::::;:;;;;;;~;~~~~~~~~----------------~~~~~~~~~~~~~~~;~;;;;;;;;;;;;;;;;;;;;;;;;;;;:+</tspan></text>
+<text y="171"><tspan class="sky">.................................................................................................................,........,..,,,,:;:   .    ,~;::,,,,,.. %</tspan><tspan class="gold">@</tspan>@<tspan class="gold">@@@@@-=#@@=.  ..;!%!~-o,     .</tspan> <tspan class="sky">.,:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::,::::::::::::::;;;;;;;~~~~~~~~~~----++---------------------~~~~~~~~~~;~;;;;;;;;;;;;;;;;;;;;~;~~;+</tspan></text>
+<text y="180"><tspan class="sky">.................................................................................................................,..,......,,,::;;.        ,~;::,,,,,,...~</tspan>%@@<tspan class="gold">@@@@@=+x@@@!:..,,:-=. .      . </tspan><tspan class="sky">.:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:,,,,::::::::::::::::;:;;;;;;~~~~~~---------+------+++++++-------------~~~~~~~~~;;;;;;;;;;;;;;;;;;;;;~~~;+</tspan></text>
+<text y="189"><tspan class="sky">..................................................................................................................,...,,...,,::;:         :~:::,,,,,,,... .</tspan><tspan class="gold">@</tspan>@@<tspan class="gold">@@@@=::~o@@@@-.;~:,</tspan>           <tspan class="sky">:;:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::::::::::::::::;;;;;;;;;~~~~~-------++++++++++++++++++++++------------~~~~~;;;;;;;;;;;;;;;;;;~~~~~~~~;=</tspan></text>
+<text y="198"><tspan class="sky">,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,..,,,,....,,,,,::;.         :~;:::,,,,,,,,...-</tspan><tspan class="gold">@</tspan>@<tspan class="gold">@@@o===!=--+%@#-:</tspan>,<tspan class="sky">-:</tspan>   <tspan class="sky">,</tspan><tspan class="rose">.</tspan><tspan class="gold">.</tspan><tspan class="sky">::  ,~:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::::::::::::::::::;;;;;;;;~~~~~~------+++++++++++++++++++++++++++++++++++----~~~~;~~;;;~~~~~~~;;~~~~~~~~~~;=</tspan></text>
+<text y="207"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.,,,::~.    ..   .-~;;;;:::,,,,,,..</tspan>!<tspan class="gold">@@@o=++!!=!x@@@o@</tspan>x.<tspan class="sky"> ::</tspan>   <tspan class="sky">;:</tspan> <tspan class="rose">.</tspan><tspan class="sky">--~;::,,,,,,,,,,,,,,,,,,:,,,,,,,,,,,::::,,,::::::,:::::::;:::;;;;;;~~~~~~~-----++++++==++++=+==++======+=+++++++=+++++---~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=</tspan></text>
+<text y="216"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:;~.   ....   --~-:.;~:.:,,,,,,,-,</tspan>:<tspan class="gold">.... ~#@</tspan>@@x=; ..   .@@o<tspan class="sky">+: </tspan> <tspan class="sky">,;::,,,,,,,,,,,,:::::,,::::::::::::::::::::::::::::::::::::;;;;;;~~~~~~------++++++========================!!!!!!=++++----~~~~~~~~~~~~~~~~~~~~~~~~~~--~=</tspan></text>
+<text y="225"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::~.   .....  ;=+-.   .-x.,,,,,:...,</tspan>:<tspan class="gold">,.</tspan>.-o!~        .   !@@@@-  <tspan class="sky">:;:,,,,,,,,:::::::::::::::::::::::::::::::::::::::;:;:;;;;;;;;~~~~~~------+++++=======================!!!*ooxo**!==++----~~~~~~~~~~~~~~~~~~~~~~~-----~=</tspan></text>
+<text y="234"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::~,    .....  =!-      ,</tspan>@;<tspan class="sky">.,..:.=%+;:</tspan>,. ;,        ...   ;@@@@@#  <tspan class="sky">......,,,:::::::::::::::::::::::::::::::::::::;:::;;;;;;;;;;~~~~-----+-++++==============!====!===!!**oox%%%%xxo*!!=+-----~~------------------------~=</tspan></text>
+<text y="243"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:;,    ....    .: </tspan>       ~!x<tspan class="sky">+=*+*</tspan>@@@<tspan class="sky">;  </tspan> <tspan class="gold">-o;</tspan>   .........  x<tspan class="gold">@</tspan>@@@@@@<tspan class="gold">o</tspan>*<tspan class="sky">+-+--:,,::::::::::::::::::::::::::::;:::::;;:;;;;;;;;;;;;~~~~------+++++======!=!!!!==!!!!==!!!!!*oox%%%%%%%%%%xo*!=++------------------------------=</tspan></text>
+<text y="252"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:,     ....  ..</tspan>      <tspan class="sky">. .</tspan>@@*@@@@@@;     .:: <tspan class="sky"> .</tspan>... ...... .+-!*x#@@@@@@@@@@<tspan class="sky">:,::::;;;;;;;;;;;;;::;;;;;;;;;;:;;:;;;;;;;;;;;;;~~~~~-----++++++=====!!!!!!!!!!!!!!!!!!!**oox%%%%%%%%%%%%xxxo*!==+++++++++++++++-+---+---++++-!</tspan></text>
+<text y="261"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::::        ......</tspan>     .<tspan class="sky">. :</tspan>=%@@@~           .<tspan class="sky">.</tspan>....  ......        .  ,=@@@@<tspan class="sky">-,;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;;;;;;;;;~~~~~~-----++++======!!=!!!!!!!!!!!!!!*!*ooxx%%%%%%%%%%%%%%x%xxxoo*!!=+++====+==+++++++++++++++-!</tspan></text>
+<text y="270"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::;~,   </tspan>   <tspan class="sky">  ...</tspan>      <tspan class="sky">..   </tspan>=!    <tspan class="sky">    ..</tspan>.....<tspan class="sky">.</tspan>...  ....,,.              o@@<tspan class="sky">+,;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;~~~~~-----+++++=======!!!!!!!!!!!*!!!!**oxxx%%%%%%%%%%%%%%%%xxxxxxxxo**!===!=================++++!</tspan></text>
+<text y="279"><tspan class="sky">,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,:::;;~-;,.  </tspan>          ...<tspan class="sky">.. </tspan>      <tspan class="sky">  ....</tspan>..    .,,.,:..... ...     ..   ,<tspan class="gold">x%</tspan>@*<tspan class="sky">,;;;~~;;;;;~;;;;;;;;;;;;;;;;;;;;;~~;;;;;;;~;~~~-----+++++========!!!!!!!!!**!*!***oxx%x%%%%%%%%%%%%%xxxxxxxxxx%%xxxo**!!!!!!!!!!!!!=========+*</tspan></text>
+<text y="288"><tspan class="sky">,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,::,:::,::,:::::;~++.</tspan>~<tspan class="gold">=~</tspan>..     ..       <tspan class="sky"> . .</tspan>.<tspan class="sky">.....</tspan>.<tspan class="sky">..</tspan>    ..         ..,......   x<tspan class="gold">@@%</tspan>@@<tspan class="sky">:;;~~~~~~~~~~;;;;;;;;~~;;~~~~~~~~~~~~;;;;::::;;;;;~~~---++-++====!!!!!!*!*******oox%%%%%%%%%%%%%%%%%xxxxxxxxxxxx%%%%xoo*!!!!!!!!!!!!!!!!====+*</tspan></text>
+<text y="297"><tspan class="sky">::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::,,:,,::::::;~;:,~~</tspan>:<tspan class="gold">=</tspan>,          .    <tspan class="sky">..</tspan>..<tspan class="sky">....</tspan>.<tspan class="sky">..</tspan>...           .,,.,,:,.    .<tspan class="gold">*@@!</tspan>*<tspan class="sky">:--~-~~~~~~~~~~;;::,,,,;;~~~~~~~~~~;~;::;+**xx</tspan>%%%%%%%%x<tspan class="sky">oo***!!!=+==!!!********oox%%%%%%%%%%%%%%%%%%%x%xxxxxxxxxxxxx%xxo***!!****!!!!!!!!!!=!=*</tspan></text>
+<text y="306"><tspan class="sky">:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::,::::::;;;;~~,;. </tspan>         ..    <tspan class="sky">...</tspan>.<tspan class="sky">..</tspan>.  ...,..               .:,..    <tspan class="gold">=@@!@@@</tspan>x<tspan class="sky">;-~~~~~~;;:::;-=!**~;~~~~~~~~~~;:;-x</tspan>@@@@@@@@@@@@@@@@@@@@@@@@@<tspan class="sky">%*!!!******ooox%%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxxxx%xxoo*************!!!!!!!!*</tspan></text>
+<text y="315"><tspan class="sky">::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::;;;~~+: </tspan>        .,,..   .......    ...                .;:..  -x<tspan class="gold">@@@x</tspan><tspan class="sky">!*=~-~~~;:,,;+</tspan>x#@@@@@@@<tspan class="sky">;;~~--~~~~;;+</tspan>#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<tspan class="sky">*!****oooox%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxxxxxxxxxxoo**************!***!!!o</tspan></text>
+<text y="324"><tspan class="sky">::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::;;~~-:.      </tspan> ..,,,,........<tspan class="sky">.</tspan>...                    .,,....    .<tspan class="sky">  ,-=+-~:,~=</tspan>%@@@@@@@@@@@<tspan class="sky">*;~~-~~~;:+</tspan>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%<tspan class="sky">!***ooooxxx%%%%%%%%%%%%%%%%%%%%x%xxxxxxxxxxxxxxxxxxxo**oooo*o************!o</tspan></text>
+<text y="333"><tspan class="sky">::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::;;~-+===!!.</tspan> .. ...<tspan class="gold">.</tspan>........<tspan class="sky">...</tspan>,,.        <tspan class="sky"> -, </tspan>          .<tspan class="sky">...       :=;;!</tspan>@@@@@@@@@@@@@@@<tspan class="sky">x;~~~-~:-</tspan>#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@o<tspan class="sky">!****oooxxx%%%%%%%%%%%%%%%%%%%%%x%%xx%xxxxxxxxxxxxxxxooooooooo*********ooo*x</tspan></text>
+<text y="342"><tspan class="sky">:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::;::::::::::::::;:;;;;~-+=!~  . </tspan>    ...<tspan class="gold">...</tspan>....            <tspan class="sky">,!oo, </tspan>           <tspan class="sky"> .  .     .#</tspan>@@@@@@@@@@@@@@@@@x<tspan class="sky">;~~~;~x</tspan>@@@@@@@@@@@@#%xoo**!*********o*!<tspan class="sky">!!****oooxxxxx%%%%%%%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxxxxxxoooooooooo*oooooooooo%</tspan></text>
+<text y="351"><tspan class="sky">;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;;:;::;;;::::::::::::::;;;;;~--==     .</tspan>.  .......<tspan class="gold">..</tspan>.           <tspan class="sky"> *!===; .,:,.   </tspan>   <tspan class="sky"> .....    </tspan>o@@@@@@@@@@@@@@@@@<tspan class="sky">!;~;:=</tspan>@@@@@@@@@@%x*!!!!!****oooo*o*o*=<tspan class="sky">=!****oooxoxxxxxxx%%%%%%%%%%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxooooooooooooooooxxxxx%</tspan></text>
+<text y="360"><tspan class="sky">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;::::::::::::;;;;;;~-!-  </tspan>.<tspan class="sky">   ..</tspan>.  .<tspan class="sky">.</tspan>.........        <tspan class="sky">-x!=+--==+++!x#@+ </tspan>   <tspan class="sky"> ....     </tspan>:@@@@@@@@@%o!==!=<tspan class="sky">~~:-</tspan>#@@@@@@@@x*!=!!****oooooooooooo!=<tspan class="sky">!o***ooo*******o*ox%%x%%%%%%%%%%%%%%%%%%%%%%%%%%%%x%xxxxxxxxoooooooooooxoxxx%xxx%</tspan></text>
+<text y="369"><tspan class="sky">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:;;;;;;;;;;;;;;;;;~~   </tspan>,@~<tspan class="sky">   ...</tspan>.....               <tspan class="sky">:o*+-~~::+x</tspan>@@@@@@<tspan class="sky">!; </tspan>            #@@@@%o*=====!!~<tspan class="sky">:;*</tspan>@@@@@@@%*!=!!****oooooooooooooo!<tspan class="sky">=**!!!!!**o</tspan>ooxxxxxxox<tspan class="sky">xxx%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%x%xxxxxxxxoxxxxxxxx%%%%%%%</tspan>#</text>
+<text y="378"><tspan class="sky">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;~-  </tspan>  !@@. <tspan class="sky"> ....</tspan>..       .....,.    <tspan class="sky"> -=-;:=</tspan>@@@@@@@@@<tspan class="sky">+!=.  </tspan>        ~@@%*!==+!!!!!!!;<tspan class="sky">~</tspan>@@@@@@@x===!****ooooooooooooo***+<tspan class="sky">!**</tspan>oox%#@@@@@@@@@@@@@@@#x<tspan class="sky">x%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxxxxxxx%%%%%%%%%</tspan>#</text>
+<text y="387"><tspan class="sky">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;~~-~   </tspan>o@@@.<tspan class="sky">  ...</tspan>.   .<tspan class="sky">..</tspan>.   ...,,.    <tspan class="sky"> ~;+</tspan>@@@@@@o!!*<tspan class="sky">--+=!;~</tspan>ox%#@@@@@%*=+++++!***!=+o@@@@@@o!=!******ooooooooo*!*!**ox%@@@@@@@@@@@@@@@@@@@@@@@@@#<tspan class="sky">ox%%%%%%%%%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxxxxxxx%%%%%%%%</tspan>%%#</text>
+<text y="396"><tspan class="sky">;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;~;;;~;;;;;;;;;;;;;;;;;;~~~-==~@</tspan>@@@.              ,;          <tspan class="sky"> :%</tspan>@@@@@x+++=<tspan class="sky">~:--~~%</tspan>@@@@@@@@#!=+-+=!**!===!o@@@@@@o==!!*****oooooo**!!*ox%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#<tspan class="sky">x%%%%%%%%%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxxxxx%%%%%%%%</tspan>%%#%#</text>
+<text y="405"><tspan class="sky">~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~;;~~~~~;;;;;;;;;;;;;;;~;;~~~~---</tspan>@@o             :+x@:         <tspan class="sky"> ~</tspan>@@@@@@!+===+<tspan class="sky">:~~:+</tspan>@@@@@@@@o+--+!!*!===*x#@@@@@@@o==!!!!*****o*oo*!!o%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@x<tspan class="sky">x%%%%%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxxxxxx%%%%%%%%%</tspan>%%####</text>
+<text y="414"><tspan class="sky">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~;~;;;;;;;;~~~~;~~~~~~~~~-</tspan>@*   ;@;    :o@@@@@,        <tspan class="sky"> .!</tspan>@@@@@@=-=+++~<tspan class="sky">,;:=</tspan>@@@@@@@#!++=*!=+=*x#@@@@@@@#%*++=!!!!!!!!!**!!*x#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@x<tspan class="sky">xxx%%%%%%%%%%%%%%%%%%%%%xxxxxxxxxxxxxxxx%%%%%%</tspan>%%%%%%####</text>
+<text y="423"><tspan class="sky">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~--!</tspan>@,  -@@@@@@@@@@#;;~<tspan class="sky">:+;.   :+=*</tspan>@@@@@@=---+!o%@#x@@@@@@@x==!!++!o#@@@@@@@%xoxx%##@@@@@@@@@@#%oo#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@x<tspan class="sky">xxxxxx%%%%%%%%%%%%%%%xxxxxxxxxxxxxxxxx%%%%%%%%%</tspan>%<tspan class="sky">%</tspan>#######</text>
+<text y="432"><tspan class="sky">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-;o</tspan>@. .@@@@@@@@!<tspan class="gold">.  </tspan>    <tspan class="sky">,xo=+!*=~</tspan>@@@@@@-;-*#@@@@@@@@@@@@@!++--!x@@@@@@@@@x*x#@@@@@@@@@@@@@@@@##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<tspan class="sky">oxxxxxxxx%%%%%%%%%%%xxxxxxxxxxxxxx%xxx%%%%%%%%%%</tspan>%%#######</text>
+<text y="441"><tspan class="sky">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-:o</tspan>@  =@@@@@#<tspan class="gold">,      ...</tspan> <tspan class="sky"> +x@o~+*</tspan>####o+=%@@@@@@@@@%o!=++-+*x%@@@@@@@@@@@#xxxoo**oox%%#@@@#x%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@###%xxx%%%@#<tspan class="sky">oxxxxxxxxxxxxx%%%xxxxxxxxxxxxxxxxxxxxx%%%%%%%%%%</tspan>%%##%###@</text>
+<text y="450"><tspan class="sky">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-~~~-~~~~~~~~~~~~~~~~~~~~~~-~!</tspan>@  %@@@%<tspan class="gold">     :</tspan>*@@@@@@xxo<tspan class="gold">*</tspan>#@@@@@@%!o@@@@@@xoo*===++-~+o#@@@@@@@@@@@#%xxo**=++++++=!ox%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%xoooo*******oo***!<tspan class="sky">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%%%%%%%%%%</tspan>%%%#####@</text>
+<text y="459"><tspan class="sky">-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-~~-----~~~~~~~~~-~~-~~~-~------=</tspan>@  @@@-<tspan class="gold">   .</tspan>o@@@@@@@@@@@@@%%#@@@@@@@%x#@@@@@@@@@@@@@@@@@@@#%%%%#@@@@@@###%%%##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%xxo*****o*ooooooooooooo**<tspan class="sky">%xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%%%%%%%%%%%</tspan>%%%#####@</text>
+<text y="468"><tspan class="sky">--------------------------------------------------------------------------------------------------------------------------~---~~--~-~------++*</tspan>  @@- <tspan class="gold"> .</tspan>%@@@@@@@@@@@@@@@@@#x##@@@@@@%o%@@@#%%%%%xoo***oxox%@@#%xx%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%xxoooo*ooooooooooooooooooooooo*<tspan class="sky">o%xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%%%%%%%%%%%%</tspan>%%%#%%####</text>
+<text y="477"><tspan class="sky">-------------------------------------------------------------------------------------------------------------------------------------------+=;</tspan> .@%  !@@@@@@@@@@@@@@@@@@@@@#*+*@@@@@@xo@@##@#@##%%o*=++=++!o#@@@@##%%#%#@@@@@@@@@@@@@@@@@@@@@@@@#%xoooooxooxxxxooooooooooooooooooooooo!<tspan class="sky">x%xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%%%%%%%%%%%%%</tspan>%%%%%%#####</text>
+<text y="486"><tspan class="sky">------------------------------------------------------------------------------------------------------------------------------------------++!= </tspan>~@  #@@@@@@@@@@@@@@@@@@@@@@@@#+-o@@@@@#x@@@@@@@@@@@@@@@@@#%%xx%%#@@@@@#%%%#@@@@@@@@@@@@@@@@#%xxoooxxxxxxxxxxxxxxxoxxxoooooooooooooxoo*!<tspan class="sky">%xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%%%%%%%%%%%%%%%%%</tspan>%%%%%#%%#</text>
+<text y="495"><tspan class="sky">------------------------------------------------------------------------------------------------------------------------------------------+=== </tspan>=- o@@@@@@@@@@@@@@@@@@@@@@@@@@@x-o@@@@@@@xx#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##@@@@@##@@##%xooooxxxxxxxxxxxxxxxxxxxxxxxxoooooooooooooooo+<tspan class="sky">x%xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%%%%%%%%%</tspan>%<tspan class="sky">%%%%%%%%</tspan>%%%%%%%%#</text>
+<text y="504"><tspan class="sky">-------------------------------------------------------------------------------------------------------------------+-++-------+-------+++-+++</tspan>@=; <tspan class="gold">:</tspan>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#=#@@@@@@@#x%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%xo***ooxxxxxxxx%%%%%xx%%xxx%xxxxxxxoooooooooooooxo=!<tspan class="sky">%xxxxxxxxxxxxxxxxxxxxxxxxxxxxx%%%%%</tspan>%%%#%%%%%%<tspan class="sky">%</tspan>%%%%%%%%%%%%#</text>
+<text y="513"><tspan class="sky">--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+++++--++++++++++++---++-----;o</tspan>@#  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%@@@@@@@@@@@#@@@@@@@@@@@@@@@##%#########@@@@@@@@@@@#%xxooxxxxxxxxxx%%%xxxxxxxxxxxxooooooooooxxxx%*!<tspan class="sky">%xxxxx%xxxxxxxxxxxxxxxxxxxx%%x%%%%</tspan>%%%%%#%%%%%%%%%%%%%%%%%%%#</text>
+<text y="522"><tspan class="sky">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-~~~-+===~</tspan>#@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#xxoox%#@@@@@@@@@######%%%%%%#%%%%%##@@@@@@@@%%xxxxxxxxxxxxx%xxxxxxxooooooooooooxx%#%<tspan class="rose">=</tspan>+<tspan class="sky">#%xxx%%%#%%xxxxxxxxxxxxxxxx%%%%%</tspan>%%%###%#%#%%%%#%%%%%%%%%%%%%#</text>
+<text y="531"><tspan class="sky">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-~-*</tspan>ox@@@@@o#@@x  x@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%xoxxx%##@@@@@@@@@@@@@@@@@@@@@##%%xxx%#@##xoooooooooooooxxxxxxxxoo*!!!**ox%@<tspan class="rose">%!: </tspan>+<tspan class="sky">#xooox##x@@%xxxxxoxxxxxxx%%%%%</tspan>%%####%%##%%%%%%%#%%%%%%%%%%%%#</text>
+<text y="540"><tspan class="sky">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++===+--!</tspan>x@@@@@@@@@o#@@@   -##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%%xooxxxxx%%%%%%%%%%%%%%#%##@@@@@@@@@@@@@@@@@@@@@@@#########@#%xo**x<tspan class="rose">%=.   @</tspan>@@@@@@@<tspan class="rose">: </tspan>.<tspan class="sky">x#xxxxxxxxxxxx%%%%</tspan>######%####%#%%%%#%#%%%#%%%%%%%%#</text>
+<text y="549"><tspan class="sky">++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=++=+=++++===+===-+x</tspan>@@@@@@@@@@@@o%@@o    :o=!x#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@########@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@###@@@@@@@<tspan class="rose">,     @</tspan>@@@@@o    -<tspan class="sky">@%xxxxxxxxxx%%%</tspan>%###############%%##%%%%%#%%%%%%%%%</text>
+<text y="558"><tspan class="sky">==========================================================================================================================!-!</tspan>@@@@@@@@@@@@#@%%@@<tspan class="gold">+ ;   </tspan>@@%*!+x@@@@@@@@@@@@@@@x#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<tspan class="rose">#     .</tspan>@@@@<tspan class="rose">@-     </tspan>-<tspan class="sky">@%xxxxxx%%%%%%</tspan>###########%##%##%###%%%%%%%%%%%%%%#</text>
+<text y="567"><tspan class="sky">=========================================================================================================================!=</tspan>#@@@@@@@@%x%xx#@@#@@<tspan class="gold">, @x  .</tspan>@@@@#ox#@@@@@@@@#%@@@#x**o#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#######@@@@@@@@@@@@@@@<tspan class="rose">!,.    @</tspan>@@<tspan class="rose">@.  ..  </tspan>!<tspan class="sky">@%xxxxx%%%%#</tspan>#####################%#%%%%%%%%%%%%%%#</text>
+<text y="576"><tspan class="sky">==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!==!=======!!!-+</tspan>#o!!!**ox%%%#@@@#%@#<tspan class="gold">  @@%   </tspan>:!x@@@#xx#@@@@@@@@%%@@@@%!!o@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@o#@@@@@@@<tspan class="rose">%xx**@@x,  --   ...  </tspan><tspan class="sky">#@%xxxx%%%</tspan>%#%##%#%####################%%%%%%%%%%%x%</text>
+<text y="585"><tspan class="sky">!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!==!!*!!;</tspan>.~+!*x%%%%###@@#x@@#<tspan class="gold">. :</tspan>@@@@<tspan class="gold">!. </tspan>   ,~--~;,,.,-o@@@@#%%@@@@%o%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#*<tspan class="rose">~:,:;,.        .</tspan>@@@@<tspan class="rose">     .... </tspan>:<tspan class="sky">@#%%%%%%%</tspan>%###%###############%##%###%%%%%%%%%%%%%x%</text>
+<text y="594"><tspan class="sky">!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!+-~+</tspan>*%@@@@@###@@@@@#x@@@;<tspan class="gold">  !</tspan>@#@@@@@@@@@@xxo*!;.      ;=!=+*#@@@@#%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@o+<tspan class="rose">~;;;:.             @</tspan>@@*<tspan class="rose">   ....  </tspan>%<tspan class="sky">@%%%x%%%</tspan>%%################%#########%%%%%%%%%%%%<tspan class="sky">%x</tspan>%</text>
+<text y="603"><tspan class="sky">!**!!*!**!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!*!!!!!!!!!!*!+--</tspan>=o#@@@@@##@@@@@##@xo@@@!<tspan class="gold">  .</tspan>@@#@@@@@#@@@@@@@@@@@@@@@x!-,.    .~o@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*-~<tspan class="rose">~--~;:,..........   +@</tspan>@<tspan class="rose">x  ..... </tspan>*<tspan class="sky">@#%%%%%%</tspan>%%#####################%######%%%%%%%%%%%<tspan class="sky">%x</tspan>%</text>
+<text y="612"><tspan class="sky">x%%x%%x%%x%%o%%o%%ox%x%%o%%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%ox%!!!!!!!!*!--</tspan>!%@@@@@#%#@@@@@@#%#@ox@@@@,<tspan class="gold">  @</tspan>@@@#@##@@%#@@@@@@@###@@@@@@@@@#!:    <tspan class="gold">.</tspan>+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@x-~<tspan class="rose">----~~;:,,..........  .@</tspan>@<tspan class="rose">+  .... </tspan>~<tspan class="sky">@@#%%%%%%</tspan>%%%%#%%#%%%#################%#%#%%%%%%%%xxx%</text>
+<text y="621"><tspan class="sky">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxoxxxxxxxxxxxoxxoxxxxxoxxoxxoxxxxxoxxxxxoxxoxxoxxoxxoxxoxxoxxoxxoxooxooxoo!!!!!!*=~-</tspan>o@@@@#%##@@@@@@@%%%@#*%#@@@@<tspan class="gold">. -</tspan>@@@@%@@#%@@@@@@#@@@@@@@@@###@@@@@@@#=,     +#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+~-<tspan class="rose">----~~;::,...........   </tspan>@@<tspan class="rose">,  ... ,</tspan>@<tspan class="sky">@#%%%%%%%%%%%</tspan>%%%##%#######%##############%%%%%%%%x<tspan class="sky">x</tspan>x%</text>
+<text y="630"><tspan class="sky">oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo*o*ooo*oooo*oo*oo*o**oo*oo!!!**!-=</tspan>x@@@#%##@@@@@@@%%%#@@%*@##@#@@  @@@@@o@@@#%@@@@##%%%%##@@@@@@@@@@@@@@@@@@+<tspan class="gold">   .-</tspan>o#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@!~~-<tspan class="rose">-~~~~~;:,.............  </tspan> @@<tspan class="rose">   ... </tspan>#<tspan class="sky">@@#%%%%</tspan>%%<tspan class="sky">%%%%%</tspan>%%%%%%#####%############%####%%%%%%%x<tspan class="sky">xx</tspan>%</text>
+<text y="639"><tspan class="sky">*******************************************************************************************************!***-</tspan>x@@@%x#@@@@@@##%%#@@@@@#@%#@#@@~ x@@@@@!#@@@#%%#@@@@@@######@@@@@@@@@@@@@@@@=     .;*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%-~-<tspan class="rose">-~~~~~;;:,.............. </tspan><tspan class="gold"> .</tspan><tspan class="rose">@x  ... ,</tspan>@<tspan class="sky">@@#%</tspan>%%%%%%%%%%%%%%%%##########%%%#############%%%%<tspan class="sky">%xx</tspan>%</text>
+<text y="648"><tspan class="sky">*!**************!*****************************************************************!*********************!*-</tspan>%@@%%#@@@@@@#%%%#@@@@@##@%#@##@@  @@@@@@*%@@@@@%x%@@@@@@@@@@@@@@@@@%!~.                ,!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@x~~<tspan class="rose">-~~~~~;;:,................ </tspan><tspan class="gold"> -</tspan><tspan class="rose">@. .... -</tspan><tspan class="sky">@</tspan>@#%%%%%%%%%%%%%%%%###%%#####%%%###########%##%#%%%x<tspan class="sky">xo</tspan>x</text>
+<text y="657"><tspan class="sky">*********************************************************************************************************+</tspan>*@@%#@@@@@@%x%#@@@@@@@#%@x%@#%@@@  @@@#@@*x@@@@@@@%x#@@@@@@@@@@@o,                         :*#<tspan class="gold">@</tspan>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*;~<tspan class="rose">-~;;;;;:,..................</tspan><tspan class="gold">  o</tspan><tspan class="rose"># ..... o</tspan>@<tspan class="sky">#</tspan>#%%%%%%%%%%%%#%%############%%%#%%%##%%#######%%%%xo%</text>
+<text y="666"><tspan class="sky">********************************************************************************************************!</tspan>+@@@@@@@@@%x%@@@@@#%@@#x@%%@@%@@@@:;@#@@@@ox@@@@@@@@@%%#@@@@@@!.                                ;+*#@##@@@@@@@@@@@@@@@#@@@@@@@@@@@@@@o:<tspan class="rose">;;;;;;::,...... .............</tspan>  <tspan class="gold">%;</tspan><tspan class="rose"> ..,...</tspan>@@<tspan class="sky">#%</tspan>%%%%%%%%%%%%%#########%###%%%%%%#%#%%%#%%%####%#%%x%</text>
+<text y="675"><tspan class="sky">*******************************************************************************************************o-</tspan>o@@@@@@@%x%@@@@@@%%@o*%@%%@@#%@@@@=~@@@@@@ox#@@@@@@@@@@@@@@@;                   .. .              .~!@@*!!*x#@@@@@@@@@@@###@@#@@@@@@#,<tspan class="rose">:;:;;:,,.... ..   </tspan>.<tspan class="rose">...........</tspan> <tspan class="rose">:</tspan><tspan class="gold">* .</tspan><tspan class="rose">.... +</tspan>@<tspan class="sky">@</tspan>#%%%%%%%%%%%%%#############%%##%%%%%%%%%%%%%####%%%%%#</text>
+<text y="684"><tspan class="sky">*******************************************************************************************************o-</tspan>%@@@@@@x%@@@#@@%%@@o*%@#x@@#x@@@@@x~#@@##@o%%@@@@@#@@@@@@@,                   .  . .. . ..            %@@x=~-+!x#@@@@@@@#@@###@#@@@@;<tspan class="rose">.::::,......   . . </tspan>.<tspan class="rose">.</tspan>.<tspan class="rose">..........-</tspan><tspan class="gold">:.</tspan><tspan class="rose">.... .</tspan>@@<tspan class="sky">#</tspan>%%%%%%%%%%%%%%######%%%#%#%%%%%%%%#%%%%%%%%%%%#%%#%%%%</text>
+<text y="693"><tspan class="sky">*****************************************************************************************************o**-</tspan>@@@@@#x#@@xo%%x#@%!o%@@##@@x#@@@@@@+x@###@x%x#@@@@@@@@@@+                   ...  .... .......          ,@@@@o+~;-=o#@@@@@@######@@@@<tspan class="rose">.,::,....         . ..</tspan>.<tspan class="rose">..........,...... !</tspan>@@#%%%%%%%%%%%%%%#####%%%%%%%%%%%%%%%%%%%%%%%x%%%%###%%%#</text>
+<text y="702"><tspan class="sky">********************************************************************************************************+</tspan>@@@@xx@@x=*#%%@@x!x#@@@@@@%x@@@#@@@o*%%#%@%x#x@@#@@@@@@                             .  ......            @@@@@#*+~~-*%@@@@@####@@@@@<tspan class="rose">......          </tspan>    <tspan class="rose"> .</tspan>..<tspan class="rose">.........</tspan><tspan class="gold">.</tspan><tspan class="rose">..... ;</tspan>@@#%%%%%%%%%%%%%%%%%#%#%%%%%%%%%%%%%%%%%%%%%%xxxx%%##%%%%#</text>
+<text y="711"><tspan class="sky">************************************o**o***************************************************************o+</tspan>@@@%%@%++%#%@@@o*%#@#%@##@x###@x@@@#*%x@x@#*@x#@@@@@@#                                    .  ..           <tspan class="gold">*</tspan>@@@@@@%*+~~!@@@@#####@@@@              <tspan class="rose">.</tspan>        <tspan class="rose"> .............. ,</tspan>@<tspan class="sky">@</tspan>@#%%%%%%%%%%%%%%%%%#####%#%%%%%%%%%%%%%%%%xxxxxx%%%%%%%%#</text>
+<text y="720"><tspan class="sky">*******************************************************************************************************o+</tspan>!@@@%=~*@%%@@@*o%#@#x###@%x##@%x@@x##xx##%@!##o@@@@@*                                                      ;@@@@@@@@x=--x@@#####@@@#                        <tspan class="rose">     ........ ,@</tspan>@@#%%%%%%%%%%%%%%%%%%%%####%%%%%%%%%%x%xxxxxxxxxxxx%%%%%%x%</text>
+<text y="729"><tspan class="sky">ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo+</tspan>@@x-+%@%#@@@oo%#@@%%@@@@##@#@%%@@%#@@#x@x@ox@x%@@@x   ..........,,........,.,,,,,,,,,,,,,,,,,,,,,,,,,..    =@@@@@@@@@#!+*@@@###@@@@  ..,,,,,:,,,,,,,,,,,,,,:<tspan class="rose">:::::;;;;;;:-</tspan>@@@@#%%%%%%%%%%%%%%%%%%%%%###%%%%%%%%%%%%%%%%%%%%%%%%%##%%%%#</text>
+</g></defs>
+<g mask="url(#behind)"><use class="scenery" href="#scene"/>
+<g transform="translate(167.5 338.1)">
+<g class="flight" style="--start:-217.5px;--end:1898.5px;--duration:25s;--phase:-2.570s">
+<g transform="rotate(-54)">
+<g class="drift" style="--speed:8.92s;--delay:-6.25s">
+<g transform="scale(1.33)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(378.4 145.8)">
+<g class="flight" style="--start:-428.4px;--end:1687.6px;--duration:22s;--phase:-4.454s">
+<g transform="rotate(-14)">
+<g class="drift" style="--speed:6.97s;--delay:-11.96s">
+<g transform="scale(0.83)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(533.5 502.4)">
+<g class="flight" style="--start:-583.5px;--end:1532.5px;--duration:24s;--phase:-6.618s">
+<g transform="rotate(9)">
+<g class="drift" style="--speed:7.92s;--delay:-7.14s">
+<g transform="scale(1.17)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(263.6 676.1)">
+<g class="flight" style="--start:-313.6px;--end:1802.4px;--duration:21s;--phase:-3.113s">
+<g transform="rotate(-38)">
+<g class="drift" style="--speed:6.30s;--delay:-3.93s">
+<g transform="scale(0.67)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(632.7 210.9)">
+<g class="flight" style="--start:-682.7px;--end:1433.3px;--duration:21s;--phase:-6.776s">
+<g transform="rotate(3)">
+<g class="drift" style="--speed:9.17s;--delay:-9.28s">
+<g transform="scale(0.67)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(1318.2 179.9)">
+<g class="flight" style="--start:-1368.2px;--end:747.8px;--duration:23s;--phase:-14.871s">
+<g transform="rotate(14)">
+<g class="drift" style="--speed:5.11s;--delay:-7.41s">
+<g transform="scale(1.00)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(1718.3 282.2)">
+<g class="flight" style="--start:-1768.3px;--end:347.7px;--duration:26s;--phase:-21.727s">
+<g transform="rotate(-47)">
+<g class="drift" style="--speed:9.60s;--delay:-1.37s">
+<g transform="scale(1.50)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(1860.9 564.5)">
+<g class="flight" style="--start:-1910.9px;--end:205.1px;--duration:22s;--phase:-19.868s">
+<g transform="rotate(51)">
+<g class="drift" style="--speed:6.94s;--delay:-8.80s">
+<g transform="scale(0.83)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(1916.8 105.5)">
+<g class="flight" style="--start:-1966.8px;--end:149.2px;--duration:21s;--phase:-19.519s">
+<g transform="rotate(-40)">
+<g class="drift" style="--speed:7.07s;--delay:-1.19s">
+<g transform="scale(0.67)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(1746.2 685.4)">
+<g class="flight" style="--start:-1796.2px;--end:319.8px;--duration:24s;--phase:-20.372s">
+<g transform="rotate(43)">
+<g class="drift" style="--speed:8.78s;--delay:-4.75s">
+<g transform="scale(1.17)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(443.5 598.6)">
+<g class="flight" style="--start:-493.5px;--end:1622.5px;--duration:20s;--phase:-4.665s">
+<g transform="rotate(11)">
+<g class="drift" style="--speed:7.85s;--delay:-6.03s">
+<g transform="scale(0.50)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+<g transform="translate(1498.0 269.8)">
+<g class="flight" style="--start:-1548.0px;--end:568.0px;--duration:20s;--phase:-14.632s">
+<g transform="rotate(-25)">
+<g class="drift" style="--speed:8.96s;--delay:-11.45s">
+<g transform="scale(0.50)"><g class="petal">
+<text x="-6" y="-14">.o</text>
+<text x="-9" y="-5">/%#</text>
+<text x="-12" y="4">(#@%</text>
+<text x="-9" y="13">Y%/</text>
+<text x="-3" y="22">v</text>
+</g></g></g></g></g></g>
+</g>
+<use href="#scene" mask="url(#front)"/>
+<g opacity="0.85"><text class="wave" y="738" style="--speed:2.40s;--delay:-0.00s">+~~+**+==+*~=*~~~**~*+~=~+==++++~*=**===+=~~~*~+++~+++*=+=~~*=+=~*=*~~**~==~=~*~+~**=~~+*=*+=~~==+~*=~*+* *~=-.**+~+~~=+*==~+~=**+~+*~=*=~=**~*+*=++~=~**~**+-...... . .-.-.-.- . . -. -. .-.  .  --. . . .- -  --.--.+~=~~=~==+.-.~~~+~=+~== ..- --.-.-- ---..-- ... ...- --  ... ~+**=*+=+~+*=*+*~*=*=*~*~**+~~**++==~*~~**=+~~==++++**++~==~=</text></g>
+<g opacity="0.78"><text class="wave" y="747" style="--speed:2.51s;--delay:-0.78s">- -.. -   -.- -..--.--  ---- -  =. =. -. --. -    .----. . ...---   .    -- -.-  ------  .-- --  -.+ =*+~==+-.*===+~~ =~+~~*~=++=*++~**~*-**~=~~ +=~+*=*+=+---------.-- -..-.-  ..- ...- .- .   -- .. - ---..  -==*+*++- -.-~*+~~~=~=~*+=.  -...--.-- -.---.- - -- .-.--  . -.-. ==~+=~+*~++**=**=~=*~*~+=+===~+=*~=*==~=~~~=+~~*+*~=+~=~~~=    </text></g>
+<g opacity="0.70"><text class="wave" y="756" style="--speed:2.62s;--delay:-1.56s">~*+**~~--  .--. -. .--- .---- ..  .-.----.. . -   ..--.-. - -   .- - .-- .. . -  . --. ---.  .  - .--. -.   * - +=*~*==**~~*+*+~=+ ++=~+*+==~=~~+~= ~=*~+=+~=++==*=++~+*  ---.--.- - ---.-.-.. . . -- --  .-  . .-...---+*++=-. -.+*==~*=+~**~=~*+~=-  ---.. -- .. . ...-  -...   .- - .- -- .~~=+=*++==+~=+*~*==~~*=**+*~+=~~+~**=====*~+++*~~~</text></g>
+<g opacity="0.62"><text class="wave" y="765" style="--speed:2.73s;--delay:-2.34s">...--..-- . - -..-  -..  --.. -- -..   .. .... -. .- -.  -   --- --...-..     .-..  ...  .-.-- =.+=~=*~+=*+~++*+=+~=+~-=*=~*~==~=+*..****+++*~~+~+++~+=**++++--- - .  ..  .-.----..-- -.--   -  ..  ..*~-.- ~==~+~*~~=++~+**~~=~+==+++ .  -.- .-. .  . ..-.-.--.....-  - - . .  =~=*=*+~~=++~+=~*+*~=*~==*=*=*~~*+=***=*+++~~~~*==*++++=  ----  </text></g>
+<g opacity="0.55"><text class="wave" y="774" style="--speed:2.84s;--delay:-3.12s">~=+*===  .-      ---    .- -. ----..    -.-..-.. . ---..--.. ..--.- .--. --..... . . -  -  -- .-. ..- -..  ---    ~=~~+*~*+~+=*+~~~~~=*++***+~+==*-.~===~=-=*=+*+**=+*~++*===++*~*...--.-- -.-.-...---.-..-..-***++~*~*=~=+=*~*=~~++==+*~~*~~~*=++*~**-   ...-  -   -. . ...-  ..---. **.   -..~+~**+=+~~=*~~++=~~+=++~=+=+=*+*++*~*==++*+*===+~</text></g>
+<g opacity="0.47"><text class="wave" y="783" style="--speed:2.95s;--delay:-3.90s"> ...-. - - --...- --  ..-. --..   .  . -  .  .  ..- --- ..-   -.--.- -.  .. .-..-.--..-- .-. -.. . .---  +++~*+*~**=~=+~=~+++++~=~=~*+~+ .=+*~== ~++~+=*+====+~=~*++***+~++=+*+*+*+=~..--- - .=**=+=~*+*~=*++=+*==~=*=*+=**+~~==**==*~~*=**=+==----    .  .---- -.-. .  ..-. **.-- . .**~~~+**++=*=+++*~=~=+=*~~=~*==++*~*~*+*==~*~++=+~*=~**-- </text></g>
+<g opacity="0.40"><text class="wave" y="792" style="--speed:3.06s;--delay:-4.68s">~*=++~+=~=*+~*~*~*++~*++=*~=+==+=++*+*++~*==+*+++++****==~*~~~====+++++++++*~~+=+*==~~+~++~==+==+*~*+  .--- . .+~=*~++=~+++====++~~= +*=*+* -.+*+~=~~*++=~~***~*+*~+~=+~*+~**++==* .   -.-++=*~*~~*~~**~~==+*+*+=**~~~~=*==+~~+~+++**++~*++~***==*** -.-.-....  .-.- -  . .--. ~*   - .. +~=*+==~+~*~~*+*+~=+=*~~*~=*=+=~~+~*~=++~~~~~*~~+~~*=*=</text></g>
+<g opacity="0.32"><text class="wave" y="801" style="--speed:3.17s;--delay:-5.46s">**=+=-     --  . -.-..  -.. ..-  -.   - .  -. .-.--.- -- ...- - -- .-  -- .- - .   - -. -..-- - .   ---.-....      -.- -  .+=*=+=+~~==~+*===~~~+~--  ~=+~~**==~+~~+=**~+**+*~*-.-. - . -~~~~*=++=~=~~=~*=*==+~*=~+*~=++~*++*====******=~*~+*=+~~=+++*~~=*+~~+    --. -. ..   ...-. -.~+=...-  - .****+++==*=~**~+==~+++++=~=+*==+**~=*+*~====~=+</text></g>
+<g opacity="0.25"><text class="wave" y="810" style="--speed:3.28s;--delay:-6.24s"> .... .. -...   - .   -. - ..--. - - .----.. ---.-. . ...-  .-.. .  -.--  .-  . ...- --  -..-.--- .---. -   -. -.. - ..-+***+*~*=~=+=~~   =~~=-. - .. -.- - -..*=*~**~*=+~*~*~==~~===~*+==~*==*=+*~~*+~*~+~**~~~=+~++*~~++=+~+=**=*=+=++~*=**===+*=~~+  ...-- -.....-..~=~~   -.- --  +~*+~+~~+=+=~=*~=+~===++*+==*=+=~=**=~+*~*+~*=~=*+~- -  ..</text></g>
+<g opacity="0.18"><text class="wave" y="819" style="--speed:3.39s;--delay:-7.02s">=+*~==~+. .. . .- .-.  - -. ...   .  .  ...-. -- --. -.- ....-- .--.  -    . .-- -.  - --  -    -  . --.-  ----..... .----.  - -...*~*~~**~*+~~~*++~*==-.*~ --~*=*~~==+=~*=*+*~+=+**~ -=+~=**~++*~=*+*=~+=~***~~**~++~=+=+*++~++*~+=+*~*+~+*~*+~+*++*~*=+~*==*+===~=+++~==+=++=+~~+.-  .- ===*- -.-  .=*=****~*~**=+*===*++=+*+~+*~*=++~~***==++</text></g>
 </svg>

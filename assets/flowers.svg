@@ -1,0 +1,544 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="126" viewBox="0 0 900 126">
+<title>Eighteen ASCII violets growing, blooming and contracting around [P.S]</title>
+<style>
+  text {font: bold 9px monospace; text-anchor:middle; white-space:pre}
+  svg {color:#cccbc7}
+  text {fill:currentColor}
+  .stem {opacity:.58; font-size:13px; text-anchor:start}
+  .leaf,.mid {opacity:.82}
+  .vein,.base {opacity:.58}
+  .heart text {font-size:12px}
+  .signature {font: bold 21px monospace; letter-spacing:2px}
+  @media (prefers-color-scheme:light) {
+    svg {color:#353239}
+  }
+  .a {--open:-38deg; --bud:25deg}
+  .b {--open:37deg; --bud:39deg}
+  .c {--open:-107deg; --bud:17deg}
+  .d {--open:106deg; --bud:50deg}
+  .e {--open:180deg; --bud:33deg}
+  .petal {transform:rotate(var(--open)) scale(1)}
+  /* 3s growth, 15s in bloom, 0.5s reverse growth. */
+  svg {--cycle:18.5s}
+  .twig {fill:none; stroke:currentColor; stroke-width:1; stroke-opacity:.61}
+  /* Draw from the fixed roots. Each shoot opens only after its node forms. */
+  @media (prefers-reduced-motion:no-preference) {
+    .trunk {stroke-dasharray:1; animation:draw var(--cycle) linear infinite}
+    .shoot {animation:var(--stage) var(--cycle) ease-out infinite}
+    .petal {animation:unfold var(--cycle) ease-in-out infinite}
+    .heart {animation:reveal var(--cycle) ease-in-out infinite}
+  }
+  /* Alternate blooms close partway, then reopen. Stems stay rooted. */
+  @media (prefers-reduced-motion:no-preference) {
+    .petal .fold {animation:petal-rest var(--cycle) ease-in-out infinite}
+    .lower .petal .fold {animation-name:petal-answer}
+    .blade {animation:leaf-open var(--cycle) ease-in-out infinite}
+    .signature {animation:ink var(--cycle) ease-in-out infinite}
+  }
+  @keyframes petal-rest {
+    0%,16.21622%,38%,66%,94%,100% {transform:scale(1)}
+    24%,52%,80% {transform:scale(.73,.81)}
+  }
+  @keyframes petal-answer {
+    0%,19%,47%,75%,94%,100% {transform:scale(1)}
+    33%,61%,85% {transform:scale(.76,.82)}
+  }
+  @keyframes leaf-open {
+    0%,16.21622%,42%,72%,94%,100% {transform:scale(1);opacity:1}
+    26%,57%,84% {transform:scale(.94,.64);opacity:.76}
+  }
+  @keyframes ink {
+    0%,16.21622%,49%,94%,100% {opacity:1}
+    29%,72% {opacity:.74}
+  }
+  /* Each growth stop at p% runs backwards at (100 - p/6)%. */
+  @keyframes draw {
+    0%,100% {stroke-dashoffset:1}
+    10.5%,98.25% {stroke-dashoffset:0}
+  }
+  @keyframes sprout0 {
+    0%,0.15%,99.975%,100% {transform:scale(0)}
+    5.4% {transform:scale(1)}
+    99.1% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes sprout1 {
+    0%,1.5%,99.75%,100% {transform:scale(0)}
+    6.75% {transform:scale(1)}
+    98.875% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes sprout2 {
+    0%,2.85%,99.525%,100% {transform:scale(0)}
+    8.1% {transform:scale(1)}
+    98.65% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes sprout3 {
+    0%,4.2%,99.3%,100% {transform:scale(0)}
+    9.45% {transform:scale(1)}
+    98.425% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes sprout4 {
+    0%,5.55%,99.075%,100% {transform:scale(0)}
+    10.8% {transform:scale(1)}
+    98.2% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes sprout5 {
+    0%,6.9%,98.85%,100% {transform:scale(0)}
+    12.15% {transform:scale(1)}
+    97.975% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes sprout6 {
+    0%,8.25%,98.625%,100% {transform:scale(0)}
+    13.5% {transform:scale(1)}
+    97.75% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes sprout7 {
+    0%,9.6%,98.4%,100% {transform:scale(0)}
+    14.85% {transform:scale(1)}
+    97.525% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes sprout8 {
+    0%,10.95%,98.175%,100% {transform:scale(0)}
+    16.2% {transform:scale(1)}
+    97.3% {transform:scale(1);animation-timing-function:ease-in}
+  }
+  @keyframes unfold {
+    0%,10.5%,98.25%,100% {transform:rotate(var(--bud)) scale(.34,.68)}
+    16.21622%,97.29730% {transform:rotate(var(--open)) scale(1)}
+  }
+  @keyframes reveal {
+    0%,12%,98%,100% {opacity:0}
+    16.21622%,97.29730% {opacity:1}
+  }
+</style>
+<defs>
+  <g id="petal" transform="scale(.76 1)">
+    <text class="tip" y="-39">.::.</text>
+    <text class="tip" y="-33">.+*++*+.</text>
+    <text class="tip" y="-27">(%#*+*#%)</text>
+    <text class="mid" y="-21">*#%@@%#*</text>
+    <text class="mid" y="-15">+X%@%X+</text>
+    <text class="base" y="-9">*#@#*</text>
+    <text class="base" y="-3">\W/</text>
+  </g>
+  <g id="leaf">
+    <text class="leaf" x="34" y="-7">.::-.</text>
+    <text class="leaf" x="39" y="-2">.:+*##**+:-.</text>
+    <text class="vein" x="38" y="3">--=+++#####**+.</text>
+    <text class="leaf" x="32" y="8">*##**+:</text>
+    <text class="vein" x="32" y="13">':-'</text>
+  </g>
+</defs>
+<text class="signature" x="451" y="70">[P.S]</text>
+<g class="left" transform="translate(0 63)">
+<g class="stem-group">
+  <path class="twig trunk" pathLength="1" d="M0 0 Q52 -6 104 0 Q158 7 210 0 Q258 -9 304 4 Q352 11 400 -21"/>
+  <g transform="translate(5 -1)"><g class="shoot" style="--stage:sprout1"><path class="twig" d="M0 0 Q24 -4 34 -34"/>
+  <g transform="translate(34 -34) scale(0.39)">
+    <g class="bloom upper">
+      <g transform="rotate(15)"><g class="shoot" style="--stage:sprout5">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+</g></g>
+  <g transform="translate(140 3)"><g class="shoot" style="--stage:sprout3"><path class="twig" d="M0 0 Q17 -30 37 -44"/>
+  <g transform="translate(37 -44) scale(0.41)">
+    <g class="bloom upper">
+      <g transform="rotate(-9)"><g class="shoot" style="--stage:sprout6">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+</g></g>
+  <g transform="translate(205 1)"><g class="shoot" style="--stage:sprout4"><path class="twig" d="M0 0 Q13 -30 44 -43"/>
+  <g transform="translate(44 -43) scale(0.37)">
+    <g class="bloom upper">
+      <g transform="rotate(11)"><g class="shoot" style="--stage:sprout7">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+</g></g>
+  <g transform="translate(66 -3)"><g class="shoot" style="--stage:sprout2"><path class="twig" d="M0 0 Q27 -2 49 -33"/>
+  <g transform="translate(49 -33) scale(0.43)">
+    <g class="bloom upper">
+      <g transform="rotate(12)"><g class="shoot" style="--stage:sprout6">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(19 -7) rotate(-98) scale(0.33)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+  <g transform="translate(132 3)"><g class="shoot" style="--stage:sprout3"><path class="twig" d="M0 0 Q8 24 48 35"/>
+  <g transform="translate(48 35) scale(0.44)">
+    <g class="bloom lower">
+      <g transform="rotate(34)"><g class="shoot" style="--stage:sprout6">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(23 24) rotate(99) scale(0.32)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+  <g transform="translate(221 -2)"><g class="shoot" style="--stage:sprout5"><path class="twig" d="M0 0 Q21 29 60 35"/>
+  <g transform="translate(60 35) scale(0.45)">
+    <g class="bloom lower">
+      <g transform="rotate(38)"><g class="shoot" style="--stage:sprout7">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(32 25) rotate(149) scale(0.4)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+  <g transform="translate(258 -3)"><g class="shoot" style="--stage:sprout5"><path class="twig" d="M0 0 Q23 -4 55 -31"/>
+  <g transform="translate(55 -31) scale(0.5)">
+    <g class="bloom upper">
+      <g transform="rotate(5)"><g class="shoot" style="--stage:sprout7">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(22 -9) rotate(-100) scale(0.46)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+  <g transform="translate(304 4)"><g class="shoot" style="--stage:sprout6"><path class="twig" d="M0 0 Q34 27 64 22"/>
+  <g transform="translate(64 22) scale(0.612)">
+    <g class="bloom lower">
+      <g transform="rotate(45)"><g class="shoot" style="--stage:sprout8">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(37 19) rotate(119) scale(0.36)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+    <g transform="translate(3 0) rotate(-38) scale(0.37)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(11 -1) rotate(-75) scale(0.29)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(34 -3) rotate(14) scale(0.34)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(63 -3) rotate(112) scale(0.42)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(98 0) rotate(41) scale(0.32)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(127 2) rotate(-29) scale(0.33)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(160 3) rotate(-119) scale(0.32)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(193 2) rotate(81) scale(0.36)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(219 -1) rotate(-71) scale(0.32)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(255 -4) rotate(57) scale(0.4)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(319 5) rotate(30) scale(0.33)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(11 -1) rotate(67) scale(0.33)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(22 -2) rotate(42) scale(0.44)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(49 -3) rotate(70) scale(0.33)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(63 -3) rotate(-43) scale(0.35)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(79 -2) rotate(54) scale(0.47)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(107 0) rotate(123) scale(0.42)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(114 1) rotate(-40) scale(0.4)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(137 3) rotate(-78) scale(0.36)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(151 3) rotate(30) scale(0.36)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(166 3) rotate(-60) scale(0.47)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(178 2) rotate(90) scale(0.33)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(187 2) rotate(34) scale(0.38)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(202 1) rotate(-72) scale(0.35)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(230 -2) rotate(-48) scale(0.4)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(248 -4) rotate(-78) scale(0.46)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(269 -3) rotate(46) scale(0.38)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(296 3) rotate(39) scale(0.43)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(311 6) rotate(111) scale(0.4)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(321 4) rotate(-62) scale(0.42)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(337 3) rotate(-44) scale(0.45)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(353 0) rotate(-86) scale(0.37)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(365 -4) rotate(48) scale(0.34)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
+  <g transform="translate(34 -3) rotate(9) scale(0.71)">
+    <g class="shoot" style="--stage:sprout1">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(118 2) rotate(87) scale(0.69)">
+    <g class="shoot" style="--stage:sprout3">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(184 2) rotate(9) scale(0.73)">
+    <g class="shoot" style="--stage:sprout4">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(213 1) rotate(122) scale(0.57)">
+    <g class="shoot" style="--stage:sprout5">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(303 4) rotate(-5) scale(0.45)">
+    <g class="shoot" style="--stage:sprout6">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(400 -21) scale(0.68)">
+    <g class="bloom upper">
+      <g transform="rotate(8)"><g class="shoot" style="--stage:sprout8">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+</g></g>
+<g class="right" transform="translate(900 63) rotate(180)">
+<g class="stem-group">
+  <path class="twig trunk" pathLength="1" d="M0 0 Q52 -6 104 0 Q158 7 210 0 Q258 -9 304 4 Q352 11 400 -21"/>
+  <g transform="translate(23 -2)"><g class="shoot" style="--stage:sprout1"><path class="twig" d="M0 0 Q11 28 36 39"/>
+  <g transform="translate(36 39) scale(0.38)">
+    <g class="bloom lower">
+      <g transform="rotate(24)"><g class="shoot" style="--stage:sprout5">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+</g></g>
+  <g transform="translate(92 -1)"><g class="shoot" style="--stage:sprout2"><path class="twig" d="M0 0 Q8 27 23 42"/>
+  <g transform="translate(23 42) scale(0.38)">
+    <g class="bloom lower">
+      <g transform="rotate(8)"><g class="shoot" style="--stage:sprout6">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+</g></g>
+  <g transform="translate(184 2)"><g class="shoot" style="--stage:sprout4"><path class="twig" d="M0 0 Q13 29 45 41"/>
+  <g transform="translate(45 41) scale(0.39)">
+    <g class="bloom lower">
+      <g transform="rotate(28)"><g class="shoot" style="--stage:sprout7">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+</g></g>
+  <g transform="translate(66 -3)"><g class="shoot" style="--stage:sprout2"><path class="twig" d="M0 0 Q27 -2 49 -33"/>
+  <g transform="translate(49 -33) scale(0.43)">
+    <g class="bloom upper">
+      <g transform="rotate(12)"><g class="shoot" style="--stage:sprout6">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(19 -7) rotate(-98) scale(0.33)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+  <g transform="translate(132 3)"><g class="shoot" style="--stage:sprout3"><path class="twig" d="M0 0 Q8 24 48 35"/>
+  <g transform="translate(48 35) scale(0.44)">
+    <g class="bloom lower">
+      <g transform="rotate(34)"><g class="shoot" style="--stage:sprout6">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(23 24) rotate(99) scale(0.32)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+  <g transform="translate(221 -2)"><g class="shoot" style="--stage:sprout5"><path class="twig" d="M0 0 Q21 29 60 35"/>
+  <g transform="translate(60 35) scale(0.45)">
+    <g class="bloom lower">
+      <g transform="rotate(38)"><g class="shoot" style="--stage:sprout7">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(32 25) rotate(149) scale(0.4)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+  <g transform="translate(258 -3)"><g class="shoot" style="--stage:sprout5"><path class="twig" d="M0 0 Q23 -4 55 -31"/>
+  <g transform="translate(55 -31) scale(0.5)">
+    <g class="bloom upper">
+      <g transform="rotate(5)"><g class="shoot" style="--stage:sprout7">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(22 -9) rotate(-100) scale(0.46)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+  <g transform="translate(304 4)"><g class="shoot" style="--stage:sprout6"><path class="twig" d="M0 0 Q34 27 64 22"/>
+  <g transform="translate(64 22) scale(0.612)">
+    <g class="bloom lower">
+      <g transform="rotate(45)"><g class="shoot" style="--stage:sprout8">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+    <g transform="translate(37 19) rotate(119) scale(0.36)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+</g></g>
+    <g transform="translate(3 0) rotate(-38) scale(0.37)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(11 -1) rotate(-75) scale(0.29)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(34 -3) rotate(14) scale(0.34)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(63 -3) rotate(112) scale(0.42)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(98 0) rotate(41) scale(0.32)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(127 2) rotate(-29) scale(0.33)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(160 3) rotate(-119) scale(0.32)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(193 2) rotate(81) scale(0.36)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(219 -1) rotate(-71) scale(0.32)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(255 -4) rotate(57) scale(0.4)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(319 5) rotate(30) scale(0.33)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(11 -1) rotate(67) scale(0.33)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(22 -2) rotate(42) scale(0.44)"><g class="shoot" style="--stage:sprout1"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(49 -3) rotate(70) scale(0.33)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(63 -3) rotate(-43) scale(0.35)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(79 -2) rotate(54) scale(0.47)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(107 0) rotate(123) scale(0.42)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(114 1) rotate(-40) scale(0.4)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(137 3) rotate(-78) scale(0.36)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(151 3) rotate(30) scale(0.36)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(166 3) rotate(-60) scale(0.47)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(178 2) rotate(90) scale(0.33)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(187 2) rotate(34) scale(0.38)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(202 1) rotate(-72) scale(0.35)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(230 -2) rotate(-48) scale(0.4)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(248 -4) rotate(-78) scale(0.46)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(269 -3) rotate(46) scale(0.38)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(296 3) rotate(39) scale(0.43)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(311 6) rotate(111) scale(0.4)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(321 4) rotate(-62) scale(0.42)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(337 3) rotate(-44) scale(0.45)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(353 0) rotate(-86) scale(0.37)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(365 -4) rotate(48) scale(0.34)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
+  <g transform="translate(34 -3) rotate(9) scale(0.71)">
+    <g class="shoot" style="--stage:sprout1">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout2"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout3"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(118 2) rotate(87) scale(0.69)">
+    <g class="shoot" style="--stage:sprout3">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout4"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(184 2) rotate(9) scale(0.73)">
+    <g class="shoot" style="--stage:sprout4">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout5"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(213 1) rotate(122) scale(0.57)">
+    <g class="shoot" style="--stage:sprout5">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout6"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(303 4) rotate(-5) scale(0.45)">
+    <g class="shoot" style="--stage:sprout6">
+      <path class="twig" d="M0 0Q25 -10 46 -36"/>
+    <g transform="translate(15 -8) rotate(-85) scale(0.39)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(29 -18) rotate(9) scale(0.42)"><g class="shoot" style="--stage:sprout7"><use class="blade" xlink:href="#leaf"/></g></g>
+    <g transform="translate(41 -30) rotate(-49) scale(0.37)"><g class="shoot" style="--stage:sprout8"><use class="blade" xlink:href="#leaf"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(400 -21) scale(0.68)">
+    <g class="bloom upper">
+      <g transform="rotate(8)"><g class="shoot" style="--stage:sprout8">
+        <g class="petal a"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal b"><g class="fold"><use xlink:href="#petal"/></g></g>
+        <g class="petal c"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal d"><g class="fold"><use xlink:href="#petal" transform="scale(.9 .86)"/></g></g>
+        <g class="petal e"><g class="fold"><use xlink:href="#petal" transform="scale(1.12 .96)"/></g></g>
+        <g class="heart"><text y="2">:@:</text><text y="8">%</text><text y="13">*</text></g>
+      </g></g>
+    </g>
+  </g>
+</g></g>
+</svg>

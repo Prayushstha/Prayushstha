@@ -332,9 +332,9 @@ def main():
     os.makedirs("assets", exist_ok=True)
     def w(p, s):
         Path(p).write_text(s, encoding="utf-8")
-    w("assets/currently-building.svg", currently_building_svg())
-    w("assets/currently-building-mobile.svg", currently_building_svg(stacked=True))
     if args.currently_building_only:
+        w("assets/currently-building.svg", currently_building_svg())
+        w("assets/currently-building-mobile.svg", currently_building_svg(stacked=True))
         print("Generated desktop and mobile Currently Building graphics")
         return
     u = gql(USER_Q, {"login": USER})["user"]
