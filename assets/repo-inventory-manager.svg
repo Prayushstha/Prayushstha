@@ -4,16 +4,11 @@
 svg{color:#bdb9bf}
 text{font-family:Arial,sans-serif;fill:#e9e6e2}
 .muted{fill:#b8b4b4;font-family:monospace}
-.bar{fill:url(#silver)}
-.top{stop-color:#e0ddda}.base{stop-color:#88848e}
-.peak{fill:#d99fa3}
 .rule{stroke:#898589;stroke-opacity:.30}
 @media(prefers-color-scheme:light){
  svg{color:#59555c}
  text{fill:#29282c}
  .muted{fill:#605b60}
- .top{stop-color:#454248}.base{stop-color:#8c8990}
- .peak{fill:#99585d}
 }
 </style>
 
